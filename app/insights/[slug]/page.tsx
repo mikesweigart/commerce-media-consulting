@@ -78,12 +78,31 @@ export default async function ArticlePage({ params }: Props) {
     mainEntityOfPage: `https://www.cmcgco.com/insights/${slug}`,
   };
 
+  const faqSchema =
+    article.faqs && article.faqs.length
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: article.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       {/* Header */}
       <section className="bg-navy-900 pt-32 pb-16 relative overflow-hidden">
         <div
@@ -200,6 +219,25 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             </aside>
           </div>
+
+          {/* FAQ */}
+          {article.faqs && article.faqs.length > 0 && (
+            <div className="mt-16 pt-12 border-t border-gray-100 max-w-3xl">
+              <h2 className="font-heading text-2xl lg:text-3xl font-bold text-navy-900 mb-8">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-6">
+                {article.faqs.map((faq) => (
+                  <div key={faq.q} className="bg-cream-50 rounded-2xl border border-cream-200 p-6">
+                    <h3 className="font-heading font-bold text-navy-900 text-base mb-2 leading-snug">
+                      {faq.q}
+                    </h3>
+                    <p className="text-gray-600 text-[15px] leading-relaxed">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

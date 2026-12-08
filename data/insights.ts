@@ -7,9 +7,365 @@ export interface Article {
   publishedAt: string;
   tags: string[];
   content: string;
+  faqs?: { q: string; a: string }[];
 }
 
 export const articles: Article[] = [
+  {
+    slug: "fix-rising-cac-flat-win-rates",
+    title: "Rising CAC, Flat Win Rates: Why More Leads Won't Fix Your Growth",
+    excerpt:
+      "When acquisition cost climbs and win rate stays stuck, the board asks for more pipeline — and that's usually the wrong lever. Here's how to find which of the four places your growth is actually leaking, and the sequence that moves CAC and win rate together.",
+    category: "GTM Strategy",
+    readTime: 10,
+    publishedAt: "2026-08-07",
+    tags: ["CAC", "Win Rate", "Unit Economics", "Pipeline", "GTM Strategy"],
+    content: `
+<p>Every board meeting lands on the same instruction: "We need more pipeline." So you turn up spend — more ads, more SDRs, more events — and a quarter later two numbers tell the story. Customer acquisition cost is up. Win rate is exactly where it was. You're paying more to win the same share of the same deals.</p>
+
+<p>This is the most common growth trap I see in companies between $2M and $40M in revenue, and it almost never gets fixed by the thing everyone reaches for first: more leads. Pouring more volume into a funnel that leaks doesn't raise your win rate. It just raises your CAC.</p>
+
+<h2>Why "more leads" is usually the wrong lever</h2>
+
+<p>Lead volume feels like the safe answer because it's measurable and you can buy it. But CAC and win rate are outputs of a system, not of how much water you pour in the top. If 100 leads convert at 14%, adding 100 more leads of the same quality gives you the same 14% — at double the cost. You didn't fix the engine. You fed it more fuel and called the smoke growth.</p>
+
+<p>Rising CAC with a flat win rate is a diagnostic signal, not a budget problem. It's telling you the leak is somewhere specific. Your job is to find which of four places it's hiding.</p>
+
+<h2>The four places growth leaks</h2>
+
+<p><strong>1. Targeting — you're aiming at the wrong accounts.</strong> If your ideal customer profile is really just a market segment ("mid-market SaaS, 200–2,000 employees"), your team treats great-fit and terrible-fit accounts the same. You buy leads across the whole band and win only the sliver that was ever going to buy. This is the most common leak, and it's why I start almost every engagement with the ICP. If yours is fuzzy, read <a href="/insights/why-your-icp-is-probably-wrong">Why Your ICP Is Probably Wrong</a> and get your leadership team aligned using <a href="/insights/executive-guide-to-icp">The Executive's Guide to ICP</a>.</p>
+
+<p><strong>2. Positioning — you sound like everyone else.</strong> When buyers can't tell why you're different, they default to the safest decision: the incumbent, or no decision at all. Undifferentiated positioning shows up as long cycles, heavy discounting, and "we went another direction" losses. Fixing the story is often the fastest win-rate lever you have. See <a href="/insights/positioning-that-wins">Positioning That Actually Wins</a>.</p>
+
+<p><strong>3. Conversion — your process depends on heroes.</strong> If two reps carry the number and everyone else hovers, the problem isn't talent — it's that the winning motion lives in their heads. Codifying it lifts the whole team's win rate without adding a single lead. That's the work in <a href="/insights/sales-playbook-that-scales">Building a Sales Playbook That Makes Every Rep Your Best Rep</a>.</p>
+
+<p><strong>4. Economics — you're measuring CAC without LTV.</strong> CAC in isolation is a vanity metric. A high CAC on a customer who stays five years and expands 40% is a bargain. A low CAC on a customer who churns in ten months is a loss. If you don't quantify value, you can't price to it or defend it — which is why acquisition math and pricing are joined at the hip. See <a href="/insights/roi-first-pricing">ROI-First Pricing</a>.</p>
+
+<h2>The math that reframes the conversation</h2>
+
+<p>Two ratios turn "spend more" into a real decision:</p>
+
+<ul>
+<li><strong>LTV:CAC.</strong> Lifetime gross-margin value of a customer divided by the fully loaded cost to acquire them. Healthy B2B lands around 3:1. Below that and you're buying revenue at a loss you haven't admitted yet. Far above 5:1 and you may actually be under-investing in growth.</li>
+<li><strong>CAC payback.</strong> How many months of gross margin it takes to earn back the acquisition cost. Under 12 months is the target for most companies in this range; past 18 and cash gets tight fast.</li>
+</ul>
+
+<p>When you put these in front of the board, the question stops being "how do we get more leads" and becomes "which leak do we fix to move the ratio." That's a conversation that actually improves the business.</p>
+
+<h2>Fix the leaks in sequence, not all at once</h2>
+
+<p>The instinct is to attack everything. Don't. The leaks are sequential — a sharper ICP makes positioning easier, better positioning makes the playbook land, a working playbook makes forecasting honest. This is exactly why the <a href="/insights/the-5-part-gtm-system">five-part GTM system</a> is built in order:</p>
+
+<ul>
+<li><strong>Start with targeting.</strong> Score your last 50 closed deals, won and lost, against the traits your best customers actually share. Point spend only at the "A" accounts.</li>
+<li><strong>Then sharpen positioning</strong> so the reason to choose you is obvious in the first meeting.</li>
+<li><strong>Then codify the motion</strong> so your median rep runs your best rep's playbook.</li>
+<li><strong>Then quantify and price to value</strong> so CAC is measured against a defensible LTV.</li>
+</ul>
+
+<p>Do this and CAC falls — because you stop paying to chase accounts you were never going to win — and win rate climbs, because the deals you do work are better-fit and better-run. The numbers move together, which is the whole point.</p>
+
+<h2>Where to start this week</h2>
+
+<p>You don't need a six-month project to find the leak. Two free tools will point you at it in minutes: the <a href="/tools/gtm-predictability">GTM Predictability Scorecard</a> shows which of the five parts is weakest, and the <a href="/tools/icp-fit-analyzer">ICP &amp; Deal Fit Analyzer</a> surfaces the win/loss patterns hiding in your own pipeline.</p>
+
+<p>If the picture points at a systemic problem rather than a single tactic, that's worth an hour. <a href="/book-a-call">Book a strategy session</a> and we'll look at your CAC, win rate, and win/loss data together and find the leak that's costing you the most.</p>
+`,
+    faqs: [
+      {
+        q: "What is a good LTV:CAC ratio for a B2B company?",
+        a: "Around 3:1 is healthy — the lifetime gross-margin value of a customer should be roughly three times the fully loaded cost to acquire them. Below 3:1 you're likely buying revenue at a loss, and far above 5:1 can mean you're under-investing in growth. Pair it with CAC payback under 12 months.",
+      },
+      {
+        q: "Why is my customer acquisition cost rising while win rate stays flat?",
+        a: "That combination is a diagnostic signal that your growth is leaking in a specific place, not a sign you need more budget. The leak is usually in one of four areas: targeting (a fuzzy ICP), positioning (you sound like everyone else), conversion (a hero-dependent sales process), or economics (measuring CAC without LTV).",
+      },
+      {
+        q: "Should I cut marketing spend to lower CAC?",
+        a: "Not as a first move. Cutting spend on a leaky funnel just shrinks pipeline without fixing the ratio. Lower CAC by tightening targeting and positioning so you stop paying to chase accounts you were never going to win, then let spend follow the segments that actually convert.",
+      },
+      {
+        q: "How quickly can win rate improve?",
+        a: "Targeting and positioning changes can show up within a quarter because they change which deals you work and how you frame them — not your headcount. In one engagement, tightening the ICP with three behavioral filters moved win rate from 14% to 31% the following quarter with the same product, price, and reps.",
+      },
+    ],
+  },
+  {
+    slug: "sales-marketing-alignment-revenue-team",
+    title: "Sales and Marketing Alignment: How to Build One Revenue Team",
+    excerpt:
+      "Sales says the leads are weak; marketing says the reps don't work them. Both are describing the same broken handoff from opposite sides of a wall. Here's the systems fix — shared definitions, one number, one operating rhythm — plus a 30-day reset.",
+    category: "Operations",
+    readTime: 9,
+    publishedAt: "2026-07-24",
+    tags: ["Alignment", "RevOps", "Marketing", "Pipeline", "Commercial System"],
+    content: `
+<p>Ask your VP of Sales why the quarter missed and you'll hear "the leads were weak." Ask your VP of Marketing and you'll hear "sales didn't work the leads." Both are sure they're right. Both are describing the same broken handoff from opposite sides of a wall. That wall is the most expensive thing in your go-to-market, and most companies have quietly learned to live with it.</p>
+
+<p>Sales and marketing misalignment isn't a personality problem or a communication problem. It's a systems problem — two teams optimizing for two different scoreboards, connected by a handoff nobody owns. You fix it the way you fix any systems problem: shared definitions, a shared number, and a shared operating rhythm.</p>
+
+<h2>What misalignment actually costs</h2>
+
+<p>The symptoms are familiar. Marketing celebrates a record lead month; sales says none of them were real. Reps ignore inbound and prospect their own way, so the demand-gen budget quietly evaporates. Content gets made that no rep ever uses. Every forecast review turns into a blame meeting. And underneath all of it, deals that should have closed leak out of the gap between "marketing qualified" and "sales accepted" — a gap nobody is accountable for.</p>
+
+<p>I've watched companies pour more money into lead gen to hit a number when the real problem was that half their existing leads were dying in the handoff. That's the same trap as chasing volume to fix acquisition cost — see <a href="/insights/fix-rising-cac-flat-win-rates">Rising CAC, Flat Win Rates</a>. More input can't fix a broken conversion between teams.</p>
+
+<h2>The three things aligned revenue teams share</h2>
+
+<p><strong>1. One definition of a good lead — written down.</strong> The fight over "lead quality" is almost always a fight over an undefined term. Aligned teams agree, in writing, on what qualifies a lead: which accounts (your ICP), what behavior, and what has to be true before marketing hands it over and sales accepts it. If your ICP itself is fuzzy, that's the first fix — <a href="/insights/executive-guide-to-icp">get your leadership team on one ICP</a> before you argue about lead quality.</p>
+
+<p><strong>2. One number both teams own.</strong> As long as marketing is measured on leads and sales on bookings, they will optimize against each other. Aligned teams share a pipeline and revenue target and hold a service-level agreement in both directions: marketing commits to a volume and quality of qualified pipeline; sales commits to working every accepted lead within a set time and logging the outcome. Now the handoff has an owner on each side.</p>
+
+<p><strong>3. One operating rhythm.</strong> Alignment isn't an offsite — it's a standing weekly meeting where both teams look at the same funnel data (leads, acceptance, conversion, pipeline created, win rate) and decide together what to change. This is the same discipline that makes forecasts trustworthy; see <a href="/insights/data-backed-forecasting">From Hope-Based to Data-Backed</a>.</p>
+
+<h2>Content is where alignment gets real</h2>
+
+<p>The clearest test of whether your teams are aligned is simple: do reps actually use the content marketing makes? Usually the answer is no, because it was built for brand, not for the buyer's journey. When marketing builds collateral mapped to the questions buyers actually ask at each stage — and sales tells marketing which questions keep stalling deals — you get content that moves pipeline instead of decorating the website. This is the fourth part of the <a href="/insights/the-5-part-gtm-system">Revenue Architecture</a>, and it only works when both teams build it together. It's also the antidote to the problem in <a href="/insights/b2b-marketing-wastes-money">Why Most B2B Marketing Wastes Money</a>.</p>
+
+<h2>A 30-day alignment reset</h2>
+
+<ul>
+<li><strong>Week 1:</strong> Get both leaders in a room and write one definition of a qualified lead against your ICP. No lead moves without meeting it.</li>
+<li><strong>Week 2:</strong> Set a two-way SLA — marketing's pipeline commitment, sales' speed-to-lead and logging commitment — and instrument the handoff so you can see acceptance and conversion.</li>
+<li><strong>Week 3:</strong> Stand up one weekly revenue meeting with a shared funnel dashboard. Kill the separate sales-only and marketing-only pipeline reviews.</li>
+<li><strong>Week 4:</strong> Audit your content against the buyer's journey. Retire what no rep uses; build the two or three pieces sales says would unstick deals.</li>
+</ul>
+
+<p>When it's working, the "weak leads / lazy reps" argument disappears, because both teams are reading the same numbers and accountable for the same outcome. That's not a culture win — it's a revenue win. <a href="/tools/gtm-predictability">Score your GTM predictability</a> to see how aligned your engine really is, or <a href="/book-a-call">book a strategy session</a> and we'll rebuild the handoff together.</p>
+`,
+    faqs: [
+      {
+        q: "What is a sales and marketing SLA?",
+        a: "A service-level agreement is a written, two-way commitment between the teams: marketing commits to a specific volume and quality of qualified pipeline against a shared ICP, and sales commits to working every accepted lead within a set time and logging the outcome. It gives the lead handoff a named owner on each side.",
+      },
+      {
+        q: "Who should own the lead handoff between sales and marketing?",
+        a: "Both teams own it jointly, enforced by three things: one written definition of a qualified lead, one shared pipeline and revenue number, and one weekly operating rhythm where both look at the same funnel data. Handoffs fail when one team is measured on leads and the other on bookings, because they end up optimizing against each other.",
+      },
+      {
+        q: "How do you measure sales and marketing alignment?",
+        a: "Track shared funnel metrics rather than separate team metrics: lead acceptance rate, speed-to-lead, MQL-to-pipeline conversion, pipeline created, win rate, and content usage by reps. If those numbers live in one dashboard both teams review weekly, you're aligned; if each team has its own scoreboard, you're not.",
+      },
+      {
+        q: "Why don't sales reps use the content marketing creates?",
+        a: "Usually because it was built for brand awareness instead of the buyer's journey. Content moves deals when it answers the specific questions buyers ask at each stage and when sales tells marketing which questions keep stalling deals. Build it together and rep usage — the truest test of alignment — goes up.",
+      },
+    ],
+  },
+  {
+    slug: "when-to-hire-fractional-cro",
+    title: "When to Hire a Fractional CRO (and How to Know You're Ready)",
+    excerpt:
+      "Founder-led sales worked until it didn't. A full-time CRO costs $300K-plus and is a bet-the-company hire. Here's the gap a fractional revenue leader is built for, the signs you've outgrown selling it yourself, and how to know you're actually ready.",
+    category: "Leadership",
+    readTime: 9,
+    publishedAt: "2026-07-10",
+    tags: ["Fractional CRO", "Leadership", "Scaling", "GTM Strategy"],
+    content: `
+<p>There's a painful stage most founder-led companies hit somewhere between $2M and $10M in revenue. Sales was working because you — the founder — were the best salesperson in the building. Now you're stretched across product, fundraising, and operations, the reps you hired aren't closing like you did, and growth has gone flat. The obvious answer is to hire a Chief Revenue Officer. The problem is that a great one costs $300K-plus all-in, takes months to find, and is a bet-the-company hire you may not be ready to make.</p>
+
+<p>This is the gap a fractional CRO is built for: senior go-to-market leadership, at a fraction of the time and cost, brought in to build the revenue system before you commit to a full-time executive to run it.</p>
+
+<h2>The signs you've outgrown founder-led sales</h2>
+
+<p>You don't need a fractional CRO because growth is hard. You need one when this pattern shows up:</p>
+
+<ul>
+<li>Sales still runs through you, and deals stall the moment you step out of them.</li>
+<li>You've hired reps, but they're not ramping — because there's no playbook, just your instincts. That's the <a href="/insights/turn-tribal-knowledge-into-a-sales-playbook">tribal-knowledge problem</a>.</li>
+<li>Your forecast is a hope-based guess, and the board has started to notice.</li>
+<li>Acquisition cost is rising while win rate stays flat, and adding spend isn't fixing it — the classic sign of a system problem, not an effort problem (<a href="/insights/fix-rising-cac-flat-win-rates">more on that here</a>).</li>
+<li>You know the go-to-market needs an operating model, but you don't have one and don't have time to build it.</li>
+</ul>
+
+<p>If three or more of those are true, you have a leadership and systems gap — and hiring another rep won't close it.</p>
+
+<h2>Fractional, full-time, or a consultant — what's the difference?</h2>
+
+<p>These get blurred, so let's be precise:</p>
+
+<ul>
+<li>A <strong>full-time CRO</strong> owns the number and the team permanently. Right when you have the scale and cash to justify a $300K-plus executive and enough revenue complexity to keep them busy.</li>
+<li>A <strong>consultant</strong> hands you a strategy and a slide deck, then leaves you to execute. Useful for a point problem; rarely enough when the whole system is the problem.</li>
+<li>A <strong>fractional CRO</strong> sits in the seat part-time and actually builds the system — positioning, ICP, playbook, pipeline rhythm — and installs it in your team so it runs without them. It's execution leadership, not advice.</li>
+</ul>
+
+<p>The operator distinction matters. You want someone who has carried a number and sat in the VP Sales, CMO, or CRO seat — not someone whose only experience is advising. That difference is the whole reason I built this practice around execution-ready systems instead of decks; you can read <a href="/about">more about that here</a>.</p>
+
+<h2>What a fractional CRO should actually deliver</h2>
+
+<p>Beware the fractional leader who just runs your weekly sales meeting and calls it leadership. The engagement should leave you with a system that outlives it — the five parts of the <a href="/insights/the-5-part-gtm-system">Revenue Architecture</a>:</p>
+
+<ul>
+<li>A sharp, agreed ICP and positioning your whole team can deliver.</li>
+<li>A documented sales playbook that cuts ramp time and lifts the median rep.</li>
+<li>A data-backed forecast and a weekly operating rhythm the team runs on its own.</li>
+<li>A clear handoff plan for when you do hire the full-time leader — so nothing resets.</li>
+</ul>
+
+<p>That last point is the tell of a good fractional engagement: it's designed to make itself unnecessary.</p>
+
+<h2>How to know you're ready</h2>
+
+<p>You're ready when you have real product-market fit and paying customers, but growth is capped by leadership and system gaps rather than demand. If you don't have customers yet, a fractional CRO is premature — that's a founder-selling stage. If you're past $30M to $40M with real revenue complexity, you likely need the full-time seat. In between is the sweet spot.</p>
+
+<p>Not sure where you land? The <a href="/tools/gtm-predictability">GTM Predictability Scorecard</a> and the <a href="/growth-audit">3-minute Growth Audit</a> will tell you quickly whether your gap is a tactic, a system, or a leadership one. If it's one of the last two, <a href="/book-a-call">let's talk</a> — I take on a maximum of four clients at a time so the work is genuinely hands-on. See <a href="/results">what that's produced</a> for other founders in your position.</p>
+`,
+    faqs: [
+      {
+        q: "What does a fractional CRO do?",
+        a: "A fractional Chief Revenue Officer is a senior go-to-market leader who works part-time to build and install your revenue system — positioning, ICP, sales playbook, forecasting, and a weekly operating rhythm — and embeds it in your team so it keeps running without them. Unlike a consultant, they execute in the seat rather than hand off a strategy deck.",
+      },
+      {
+        q: "How much does a fractional CRO cost?",
+        a: "Far less than a full-time CRO, who runs $300K-plus all-in. Fractional engagements are typically contracted in half-day increments, so monthly investment scales with the days per week you need — commonly in the $4,500 to $25,000 range depending on scope and cadence.",
+      },
+      {
+        q: "When should a company hire a fractional CRO instead of a full-time one?",
+        a: "Hire fractional when you have product-market fit and paying customers but growth is capped by leadership and system gaps rather than demand — roughly the $2M to $30M range. Move to a full-time CRO once you have the scale, cash, and revenue complexity to keep one fully occupied, usually past $30M to $40M.",
+      },
+      {
+        q: "What's the difference between a fractional CRO and a consultant?",
+        a: "A consultant diagnoses the problem and hands you a strategy to execute yourself. A fractional CRO sits in the revenue seat part-time and actually builds and installs the system in your team. Choose a consultant for a point problem; choose a fractional CRO when the whole go-to-market system needs building.",
+      },
+    ],
+  },
+  {
+    slug: "retail-deductions-chargebacks",
+    title: "Deductions and Chargebacks: Plugging the Biggest Margin Leak in CPG",
+    excerpt:
+      "Deductions quietly eat 5% to 20% of gross sales for many emerging CPG brands — and a shocking share is money the brand never owed. Here's how to categorize what's really being taken, dispute the invalid, fix the root cause, and recover the margin.",
+    category: "Trade Marketing",
+    readTime: 9,
+    publishedAt: "2026-06-26",
+    tags: ["Deductions", "Trade Spend", "Retail", "Margin", "CPG"],
+    content: `
+<p>Ask a growing CPG founder what their gross margin is and they'll quote you the number off the price list. Ask what it actually is after the retailer takes its cut — the deductions, the chargebacks, the fines, the unauthorized markdowns clawed back off your invoices — and most can't tell you. That gap is where profit quietly dies. For many emerging brands, deductions eat 5% to 20% of gross sales, and a shocking share of it is money the brand never actually owed.</p>
+
+<p>This is the least glamorous problem in CPG and one of the most expensive. It won't show up in a category review or a brand deck. It shows up as a P&amp;L that never looks as good as your velocity suggests it should.</p>
+
+<h2>What "deductions" really means</h2>
+
+<p>A deduction is any amount a retailer or distributor subtracts from what they owe you. Some are legitimate and agreed — the trade spend you committed to. The problem is the rest, which pile up in categories most brands never separate:</p>
+
+<ul>
+<li><strong>Trade promotions</strong> you agreed to — but often taken at the wrong amount, wrong timing, or on the wrong quantity.</li>
+<li><strong>Chargebacks and compliance fines</strong> — late shipments, wrong pallet configuration, missing labels, ASN errors. Retailers run these as profit centers.</li>
+<li><strong>Shortages and damages</strong> — claims that product didn't arrive or arrived damaged, frequently unproven.</li>
+<li><strong>Unauthorized deductions</strong> — the ones with no valid backup at all, taken because the retailer knows most small brands never dispute.</li>
+</ul>
+
+<p>Here's the uncomfortable truth: retailers deduct first and ask questions never. The burden of proof is on you, and they're betting you won't do the work.</p>
+
+<h2>Why this is really a trade-spend problem</h2>
+
+<p>Most brands treat deductions as an accounting headache to reconcile at quarter-end. It isn't. It's the settlement layer of your trade spend, and if you can't tell an agreed promotion from an invalid chargeback, you have no idea what your trade investment is actually returning. This is the missing half of <a href="/insights/trade-spend-that-works">Trade Spend That Works</a>: you can plan promotions perfectly and still bleed margin if the deductions against them go unmanaged.</p>
+
+<p>It also distorts every other decision. If deductions are silently crushing the margin on a hero SKU, you might rationalize the wrong products (see <a href="/insights/sku-rationalization-framework">SKU Rationalization</a>) or defend a price point that was never really profitable (<a href="/insights/pricing-power-cpg">Pricing Power in CPG</a>).</p>
+
+<h2>The system that plugs the leak</h2>
+
+<p><strong>1. Categorize every deduction.</strong> You cannot manage what you can't name. Split every dollar deducted into valid trade, compliance and chargeback, shortage and damage, and unauthorized. The first time most brands do this, the unauthorized and invalid-compliance buckets are far bigger than anyone guessed.</p>
+
+<p><strong>2. Dispute with evidence, relentlessly.</strong> Valid deductions you accept and learn from. Invalid ones you dispute with documentation — the PO, the BOL, the signed agreement, the timing. Retailers have deadlines to file disputes; miss them and the money is gone for good. Recovery rates of 60% to 80% on disputed invalid deductions are realistic for brands that actually chase them.</p>
+
+<p><strong>3. Fix the root cause, don't just recover.</strong> Recovering a chargeback is a refund. Preventing it is margin. If you're getting fined for late shipments or bad pallet configs, that's an operations fix that pays back every month. Your broker network can be your early-warning system here — a good field team catches compliance issues before they become deductions (<a href="/insights/broker-network-playbook">The Broker Network Playbook</a>).</p>
+
+<p><strong>4. Put it in the operating rhythm.</strong> Deductions management is not a quarter-end cleanup. Review them monthly against your trade plan, with a named owner. Brands that make it a standing discipline recover more and get fined less, because retailers learn you check.</p>
+
+<h2>Why this matters more as you scale</h2>
+
+<p>A brand doing $2M in retail sales might shrug off deductions. At $20M, the same deduction rate is a full-time margin problem — and it's exactly the kind of operational infrastructure that separates brands that survive the jump from regional to national from those that stall (<a href="/insights/regional-to-national-cpg">From Regional to National</a>). Retail buyers respect a brand that manages its trade terms tightly; it signals you'll be a disciplined partner as you grow.</p>
+
+<p>If you don't know your true net margin after deductions, that's the first number to recover. <a href="/tools/retail-readiness">Take the Retail Readiness Scorecard</a> to gauge whether your operation can handle the demands of scale, or <a href="/book-a-call">book a strategy session</a> and we'll pressure-test where your retail margin is actually going.</p>
+`,
+    faqs: [
+      {
+        q: "What are deductions in CPG?",
+        a: "A deduction is any amount a retailer or distributor subtracts from what they owe a brand. Some are legitimate agreed trade spend; the rest fall into compliance chargebacks and fines, shortage and damage claims, and unauthorized deductions with no valid backup. The invalid ones are where brands lose margin they never owed.",
+      },
+      {
+        q: "How much do deductions cost CPG brands?",
+        a: "For many emerging brands, deductions consume 5% to 20% of gross sales — and a significant share of that is invalid or unauthorized. Because it's taken straight off invoices, it rarely shows up clearly on the P&L, which is why true net margin after deductions is often much lower than founders expect.",
+      },
+      {
+        q: "Can you dispute retailer chargebacks and deductions?",
+        a: "Yes. Invalid deductions can be disputed with documentation — the purchase order, bill of lading, signed agreement, and timing — but retailers set filing deadlines, and money not disputed in time is lost permanently. Brands that chase disputes rigorously commonly recover 60% to 80% of invalid deductions.",
+      },
+      {
+        q: "How do I reduce deductions?",
+        a: "Run a four-step system: categorize every deduction so you can see what's valid versus invalid, dispute invalid ones with evidence before the deadline, fix the operational root causes (late shipments, pallet configuration, labeling) that trigger compliance fines, and review deductions monthly against your trade plan with a named owner.",
+      },
+    ],
+  },
+  {
+    slug: "winning-new-item-launches-retail",
+    title: "Winning New-Item Launches at Retail: The First 90 Days on Shelf",
+    excerpt:
+      "The buyer said yes and the truck is booked — but that's the starting gun, not the finish line. The first 90 days on shelf decide whether your item earns its space or gets cut. Here are the four levers that drive velocity and the scorecard buyers actually watch.",
+    category: "Growth Strategy",
+    readTime: 10,
+    publishedAt: "2026-06-12",
+    tags: ["New Item Launch", "Velocity", "Retail", "CPG", "Growth Strategy"],
+    content: `
+<p>The distributor said yes. The retailer gave you the slot. The truck is booked. Most CPG founders treat that moment as the finish line — the deal is done, the product is "in." It isn't the finish line. It's the starting gun on the only window that matters: the first 90 days on shelf, when the retailer decides whether your item earns its space or gets cut at the next review.</p>
+
+<p>Getting on the shelf and staying on the shelf are two different games. Distribution gets you the at-bat. Velocity — how fast the product sells through per store, per week — decides whether you get to keep swinging. Most new items fail not because the buyer said no, but because the brand celebrated the yes and stopped executing.</p>
+
+<h2>Distribution is a loan, not a win</h2>
+
+<p>When a retailer gives you a slot, they're lending you space on a bet: that your item will turn faster than whatever it replaced. If it doesn't, they take the space back — and a delist is far harder to recover from than never being listed at all, because now the category buyer has data proving you didn't sell. This is why chasing doors before you've proven turns is so dangerous; I made that case in <a href="/insights/velocity-before-distribution">Velocity First</a>. A new-item launch is where that principle gets tested for real.</p>
+
+<h2>The four levers of the first 90 days</h2>
+
+<p>You don't control everything after launch, but you control four levers that decide velocity. Pull all four; pulling three isn't enough.</p>
+
+<p><strong>1. Availability — win the shelf before you win the shopper.</strong> The most common launch killer is boring: the product isn't actually on the shelf. Distribution voids, slow store resets, and out-of-stocks mean the item is "authorized" but not buyable. In the first 90 days, confirming that every committed store is stocked and set matters more than any marketing you'll do. This is where a field team earns its keep (<a href="/insights/broker-network-playbook">The Broker Network Playbook</a>).</p>
+
+<p><strong>2. Visibility — make it findable.</strong> A new item at eye level with a shelf tag sells multiples of the same item buried on the bottom shelf. Fight for placement, secondary displays, and correct tags. Merchandising isn't vanity; it's the difference between trial and invisibility.</p>
+
+<p><strong>3. Trial — give shoppers a reason to try it now.</strong> Nobody buys an unknown brand at full price on a whim. A focused launch promotion, demos, and sampling drive the first purchases that generate the velocity data the retailer is watching. Spend here deliberately — this is trade spend with a job, not a discount reflex (<a href="/insights/trade-spend-that-works">Trade Spend That Works</a>).</p>
+
+<p><strong>4. Repeat — make sure they come back.</strong> Trial without repeat is a leaky bucket. If your product is good, repeat rate is your strongest argument at the category review. Track it, and if it's weak, fix the product or the positioning before you scale doors — not after.</p>
+
+<h2>The launch scorecard buyers actually watch</h2>
+
+<p>From day one, track the numbers your buyer tracks, because these are what the next category review is decided on:</p>
+
+<ul>
+<li><strong>Units per store per week</strong> — the velocity number that matters most.</li>
+<li><strong>Distribution void rate</strong> — the percentage of committed stores not actually stocked.</li>
+<li><strong>Repeat rate</strong> — the signal that trial is becoming a habit.</li>
+<li><strong>Promotional lift and baseline</strong> — what sells with support versus without.</li>
+</ul>
+
+<p>Walk into the review with these in hand and you control the story. Walk in without them and the buyer's scan data tells the story for you. That preparation is the whole game — it's the core of <a href="/insights/category-review-playbook">The Category Review Playbook</a>.</p>
+
+<h2>Don't launch more than you can support</h2>
+
+<p>Ambitious founders launch too many items into too many doors at once, then can't support any of them. A tight launch — the right items, in the right doors, fully supported — beats a sprawling one every time. If you're launching a range, make sure the assortment earns its complexity (<a href="/insights/sku-rationalization-framework">SKU Rationalization</a>), and if you're an emerging brand going up against an incumbent, focus is your advantage, not scale (<a href="/insights/challenger-brand-playbook">The Challenger Brand Playbook</a>).</p>
+
+<p>The brands that win new-item launches treat the first 90 days as an execution sprint, not a victory lap. <a href="/tools/retail-readiness">Take the Retail Readiness Scorecard</a> to see whether your operation can support a launch, use the <a href="/tools/channel-prioritization">Channel Prioritization Matrix</a> to pick where to launch first, or <a href="/book-a-call">book a strategy session</a> and we'll build your launch plan before the truck leaves.</p>
+`,
+    faqs: [
+      {
+        q: "How long does a new CPG product have to prove itself at retail?",
+        a: "Roughly the first 90 days on shelf. That's the window before the retailer's next category review, when the buyer looks at your sell-through and decides whether the item keeps its space or gets cut. Distribution earns you the at-bat; velocity in those first months decides whether you keep swinging.",
+      },
+      {
+        q: "What is the most important metric for a new item launch?",
+        a: "Units per store per week — the velocity number that tells the retailer whether your item is turning faster than what it replaced. Track it alongside distribution void rate, repeat rate, and promotional lift versus baseline, because those four numbers are what the next category review is decided on.",
+      },
+      {
+        q: "Why do new CPG products fail on shelf?",
+        a: "Usually execution, not the buyer. The most common killers are distribution voids and out-of-stocks (the item is authorized but not actually buyable), poor shelf visibility, no promotion to drive trial, and weak repeat purchase. Brands that celebrate the yes and stop executing lose the space at the next review.",
+      },
+      {
+        q: "How much should I spend on a new product launch?",
+        a: "Enough to drive real trial in the doors you've committed to — focused launch promotions, demos, and sampling that generate the velocity data the retailer is watching. Spend it as trade spend with a job, not a reflexive discount, and support fewer doors fully rather than spreading thin across many.",
+      },
+    ],
+  },
   {
     slug: "executive-guide-to-icp",
     title: "The Executive's Guide to ICP: How CEOs, CROs, and CMOs Each Define \"Ideal Customer\"",
@@ -379,6 +735,8 @@ export const articles: Article[] = [
 <p>More importantly, the organization stops running out of breath trying to be everything to everyone. When your ICP is tight, you can build genuine expertise in your buyer's world — their language, their problems, their competitive landscape. That expertise shows up in every sales conversation and every piece of content your team produces.</p>
 
 <blockquote>The goal isn't to shrink your market. The goal is to win your market — and winning requires knowing exactly who you're trying to win with.</blockquote>
+
+<p><em>Related reading:</em> a fuzzy ICP is the most common reason <a href="/insights/fix-rising-cac-flat-win-rates">acquisition cost rises while win rate stays flat</a> — the leak this work fixes first.</p>
     `,
   },
   {
@@ -438,6 +796,8 @@ export const articles: Article[] = [
 <p>I've seen companies try to implement Part 3 before Part 1, and it never works. You can't build a sales playbook without a clear positioning foundation. You can't build campaigns without knowing your ICP. The five parts are designed to be implemented in order — not because the sequence is arbitrary, but because each part provides the inputs for the next.</p>
 
 <blockquote>Companies that implement all five parts systematically grow at 2–3x the rate of companies that do the same activities ad hoc. The system is the advantage.</blockquote>
+
+<p><em>Related reading:</em> if you know you need this system but don't have time to build it, that's the case for <a href="/insights/when-to-hire-fractional-cro">hiring a fractional CRO</a>.</p>
     `,
   },
   {
@@ -692,6 +1052,8 @@ export const articles: Article[] = [
 <p>Most marketing analytics tools can produce these metrics. The challenge is usually organizational: marketing teams need to be willing to be measured on pipeline contribution, and revenue leaders need to acknowledge the lag time between marketing activity and pipeline impact.</p>
 
 <blockquote>The best marketing isn't the loudest. It's the most useful — showing up at the exact moment your buyer needs a specific piece of information and delivering it with authority, clarity, and credibility.</blockquote>
+
+<p><em>Related reading:</em> useful content only moves pipeline when sales and marketing build it together — see <a href="/insights/sales-marketing-alignment-revenue-team">Sales and Marketing Alignment: How to Build One Revenue Team</a>.</p>
     `,
   },
   {
@@ -931,6 +1293,8 @@ export const articles: Article[] = [
 <p>The model that works: establish a launch market (a city, a region, a specific retail banner), concentrate all your support behind that market — field demos, hyper-local digital, in-store placement investment — and build velocity to a defensible threshold before you expand. Then use that velocity data as the foundation for your next retailer pitch.</p>
 
 <blockquote>The most common mistake in emerging CPG isn't a bad product. It's a great product in too many doors before the consumer pull exists to sustain the turns. Build the velocity first. The distribution will follow.</blockquote>
+
+<p><em>Related reading:</em> that velocity is won or lost in <a href="/insights/winning-new-item-launches-retail">the first 90 days of a new-item launch</a> — here's how to execute it.</p>
     `,
   },
 
@@ -980,6 +1344,8 @@ export const articles: Article[] = [
 <p>That is a conversation a buyer can have with their category director. It positions you as a data-driven partner, not a reactive vendor trying to hold price.</p>
 
 <blockquote>The best trade spend dollars don't buy volume — they buy new consumers. A first-time buyer trial event, supported by the right placement and the right price point, creates future base volume. A TPR on top of existing base volume just rents you a quarter and costs you a margin point.</blockquote>
+
+<p><em>Related reading:</em> even perfectly planned trade spend leaks margin if the deductions against it go unmanaged — see <a href="/insights/retail-deductions-chargebacks">Deductions and Chargebacks</a>.</p>
     `,
   },
 
