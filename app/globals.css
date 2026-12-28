@@ -1,71 +1,111 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/*
+  CMCG design rules (read before changing any page)
+
+  The site should read like a well-edited business journal written by an operator,
+  not like a template. Concretely:
+
+  1. Colors come from Don's logo: navy ink (#0D2249) and the logo's bronze gold (#B8893F).
+     Gold is an accent only: a rule, the selected stop in a diagram, a link underline.
+     Never a big gold button, never a glow. Paper is white; the tint is a cool gray, not cream.
+  2. Type: Newsreader for headings (normal weight, no random italics), Libre Franklin for text.
+     Headlines are sentences a person would say. The largest heading on a page is the h1.
+  3. No label above headings, no pill badges, no arrows on buttons or links, no decorative numbers.
+     Numbers appear only where order is the point (the five parts are built in sequence).
+  4. Content sits on the page. Use hairline rules and columns to separate things, not cards
+     with shadows. Vary the layout from one section to the next.
+  5. One primary button per section, labelled with what happens next. Anything else is an
+     underlined text link.
+  6. No scroll-triggered fades, no counters that tick up, nothing that pulses.
+     Motion is limited to hover color and the open/close of panels, and respects reduced motion.
+  7. Every number, quote and client description must come from Don. If it is not on file,
+     it does not go on the page.
+  8. Photos are of Don. No stock scenes with generated people.
+  9. No em dashes or en dashes in copy. Ranges read "6 to 12 months".
+*/
+
 @theme {
-  /* Navy palette */
-  --color-navy-950: #06101E;
-  --color-navy-900: #0A1628;
-  --color-navy-800: #0F1F3D;
-  --color-navy-700: #1B2B4B;
-  --color-navy-600: #243761;
-  --color-navy-500: #2E4677;
-  --color-navy-400: #3D5A8A;
-  --color-navy-300: #5A7AAF;
-  --color-navy-200: #8AAAD0;
-  --color-navy-100: #C5D7EC;
-  --color-navy-50: #EEF4FB;
+  /* Ink and paper */
+  --color-ink: #0D2249;          /* logo navy: headings, primary buttons */
+  --color-ink-deep: #0A1A38;     /* dark bands and the footer */
+  --color-body: #2B3446;         /* paragraph text, 12:1 on white */
+  --color-muted: #5A6375;        /* secondary text, 6:1 on white */
+  --color-rule: #D8DCE3;         /* hairlines */
+  --color-tint: #F3F5F8;         /* alternate section background */
+  --color-bronze: #B8893F;       /* logo gold: rules and markers only */
+  --color-bronze-light: #D9B97F; /* gold on dark backgrounds */
 
-  /* Gold palette */
-  --color-gold-950: #2A1C05;
-  --color-gold-900: #4A3710;
-  --color-gold-800: #6B4F18;
-  --color-gold-700: #9A7B2E;
-  --color-gold-600: #B89438;
-  --color-gold-500: #C9A84C;
-  --color-gold-400: #D4B86A;
-  --color-gold-300: #E8D5A3;
-  --color-gold-200: #F0E6C8;
-  --color-gold-100: #F8F3E8;
-  --color-gold-50: #FDFBF5;
+  /* Navy scale (used by the free tools), anchored on the logo navy */
+  --color-navy-950: #081630;
+  --color-navy-900: #0D2249;
+  --color-navy-800: #142B57;
+  --color-navy-700: #1C3666;
+  --color-navy-600: #284379;
+  --color-navy-500: #36548C;
+  --color-navy-400: #4E6A9E;
+  --color-navy-300: #7189B6;
+  --color-navy-200: #A3B4D2;
+  --color-navy-100: #D2DBEA;
+  --color-navy-50: #EEF2F8;
 
-  /* Cream */
-  --color-cream-50: #FAFAF8;
-  --color-cream-100: #F5F4F0;
-  --color-cream-200: #EEECE5;
+  /* Gold scale (used by the free tools), anchored on the logo gold */
+  --color-gold-950: #2A1C08;
+  --color-gold-900: #4A3311;
+  --color-gold-800: #6B4A1A;
+  --color-gold-700: #8C6427;
+  --color-gold-600: #A47634;
+  --color-gold-500: #B8893F;
+  --color-gold-400: #C9A062;
+  --color-gold-300: #DDC195;
+  --color-gold-200: #ECDDC2;
+  --color-gold-100: #F6EEE1;
+  --color-gold-50: #FBF8F2;
+
+  /* The old cream tints now map to the cool gray tint */
+  --color-cream-50: #F7F8FA;
+  --color-cream-100: #F3F5F8;
+  --color-cream-200: #E9ECF1;
 
   /* Fonts */
-  --font-heading: var(--font-jakarta);
-  --font-sans: var(--font-inter);
+  --font-heading: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-html {
-  scroll-behavior: smooth;
-  /* Offset in-page anchor targets so they clear the 80px fixed header */
-  scroll-padding-top: 6rem;
-}
-
-/* Respect users who prefer reduced motion: neutralize CSS animations,
-   transitions, and smooth scrolling. (framer-motion is handled separately
-   via <MotionProvider reducedMotion="user">.) */
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    /* Anchor targets clear the 72px sticky header */
+    scroll-padding-top: 5.5rem;
   }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--color-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background-color: #D9B97F; color: #0D2249; }
+
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible, footer :focus-visible { outline-color: #FFFFFF; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after {
@@ -75,32 +115,84 @@ html {
   }
 }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Type scale. One set of sizes for the whole site. */
+@layer components {
+  .t-display { font-family: var(--font-heading); font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); line-height: 1.06; font-weight: 500; letter-spacing: -0.02em; color: var(--color-ink); font-variation-settings: "opsz" 72; }
+  .t-h2 { font-family: var(--font-heading); font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem); line-height: 1.12; font-weight: 500; letter-spacing: -0.015em; color: var(--color-ink); font-variation-settings: "opsz" 60; }
+  .t-h3 { font-family: var(--font-heading); font-size: 1.375rem; line-height: 1.25; font-weight: 600; color: var(--color-ink); font-variation-settings: "opsz" 24; }
+  .t-h4 { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.35; font-weight: 600; color: var(--color-ink); letter-spacing: 0; }
+  .t-lede { font-size: 1.1875rem; line-height: 1.55; color: var(--color-body); }
+  .t-small { font-size: 0.9375rem; line-height: 1.5; color: var(--color-muted); }
+  .t-meta { font-size: 0.875rem; line-height: 1.4; color: var(--color-muted); }
+
+  .measure { max-width: 38rem; }
+
+  /* Underlined text link: the secondary action everywhere */
+  .text-link {
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-bronze);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s, color 0.15s;
+  }
+  .text-link:hover { text-decoration-color: var(--color-ink); }
+  @media (min-width: 640px) { .btn + .text-link { white-space: nowrap; } }
+  .on-dark .text-link { color: #fff; text-decoration-color: var(--color-bronze-light); }
+  .on-dark .text-link:hover { text-decoration-color: #fff; }
+
+  /* Primary button: solid ink, small radius, no icon */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0.75rem 1.375rem;
+    background: var(--color-ink); color: #fff;
+    font-weight: 600; font-size: 1rem; line-height: 1.2;
+    border-radius: 3px; border: 1px solid var(--color-ink);
+    transition: background-color 0.15s, color 0.15s;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #1C3666; }
+  .btn-light { background: #fff; color: var(--color-ink); border-color: #fff; }
+  .btn-light:hover { background: #E9ECF1; }
+  .btn-small { min-height: 2.5rem; padding: 0.5rem 1rem; font-size: 0.9375rem; }
+
+  .skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 100;
+    background: var(--color-ink); color: #fff; padding: 0.625rem 1rem; border-radius: 3px;
+  }
+  .skip-link:focus { top: 1rem; }
 }
 
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #B89438; }
+/* Article and long-form text */
+.prose {
+  --tw-prose-body: #2B3446;
+  --tw-prose-headings: #0D2249;
+  --tw-prose-links: #0D2249;
+  --tw-prose-bold: #0D2249;
+  --tw-prose-bullets: #B8893F;
+  --tw-prose-counters: #5A6375;
+  --tw-prose-quotes: #0D2249;
+  --tw-prose-quote-borders: #B8893F;
+  --tw-prose-hr: #D8DCE3;
+  --tw-prose-th-borders: #D8DCE3;
+  --tw-prose-td-borders: #E9ECF1;
+}
+.prose h2, .prose h3 { font-family: var(--font-heading); font-weight: 500; }
+.prose h2 { font-size: 1.75em; line-height: 1.2; }
+.prose a { text-decoration-color: #B8893F; text-underline-offset: 3px; font-weight: 600; }
+.prose a:hover { text-decoration-color: #0D2249; }
+.prose blockquote { font-style: normal; font-family: var(--font-heading); font-size: 1.25em; line-height: 1.45; border-left-width: 2px; padding-left: 1.25rem; }
+.prose blockquote p:first-of-type::before, .prose blockquote p:last-of-type::after { content: none; }
 
-::selection { background-color: #C9A84C; color: #0A1628; }
-
-:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; border-radius: 4px; }
-
-/* Prose overrides */
-.prose { --tw-prose-headings: #0A1628; --tw-prose-links: #C9A84C; }
-.prose h2, .prose h3 { font-family: var(--font-jakarta); }
-.prose a { color: #C9A84C; }
-.prose blockquote { border-left-color: #C9A84C; background: #FDFBF5; border-radius: 0 8px 8px 0; padding: 1rem 1.5rem; }
-.prose strong { color: #0A1628; }
-
-/* ── Tool sliders ──────────────────────────────────────────── */
+/* Tool sliders: outline is replaced by a ring on the thumb when focused from the keyboard. */
+.tool-slider:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+/* Tool sliders */
 .tool-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 10px;
+  height: 8px;
   border-radius: 9999px;
   outline: none;
   cursor: pointer;
@@ -109,27 +201,24 @@ body {
 }
 .tool-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #0A1628;
-  border: 3px solid #C9A84C;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  background: #0D2249;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #0D2249;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
 }
-.tool-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
-.tool-slider::-webkit-slider-thumb:active { transform: scale(1.2); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
 .tool-slider::-moz-range-thumb {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #0A1628;
-  border: 3px solid #C9A84C;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  background: #0D2249;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #0D2249;
   cursor: pointer;
 }
 @media (max-width: 640px) {
-  .tool-slider::-webkit-slider-thumb { width: 44px; height: 44px; }
-  .tool-slider::-moz-range-thumb { width: 44px; height: 44px; }
+  .tool-slider::-webkit-slider-thumb { width: 40px; height: 40px; }
+  .tool-slider::-moz-range-thumb { width: 40px; height: 40px; }
 }

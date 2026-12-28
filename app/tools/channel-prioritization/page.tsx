@@ -1,59 +1,57 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import ChannelPrioritizationTool from "@/components/tools/ChannelPrioritizationTool";
-import { GitBranch, CheckCircle2 } from "lucide-react";
+import { Container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Channel Prioritization Matrix | Commerce Media Consulting Group",
-  description: "Find out which retail and sales channels are the best fit for your CPG brand right now — ranked by compatibility with your brand profile, goals, and operational capacity.",
+  description: "Find out which retail and sales channels are the best fit for your CPG brand right now: ranked by compatibility with your brand profile, goals, and operational capacity.",
 };
 
 const whatYouGet = [
-  "All 8 channels ranked by compatibility with your brand",
-  "Top 3 channels with specific 90-day action plans",
+  "All eight channels ranked by fit with your brand",
+  "Your top three channels, each with a 90-day plan",
   "Investment ranges per channel",
-  "Instant results — emailed or copied in one click",
+  "Results on the spot, to email or copy",
 ];
 
-export default function ChannelPrioritizationPage() {
+export default function Page() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-navy-900 pt-32 pb-16 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: "radial-gradient(circle, #C9A84C 1px, transparent 1px)", backgroundSize: "40px 40px" }}
-        />
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/30 flex items-center justify-center">
-              <GitBranch size={18} className="text-gold-400" />
+      <section className="pb-10 pt-10 sm:pt-14">
+        <Container>
+          <nav aria-label="Breadcrumb" className="t-small">
+            <Link href="/tools" className="inline-block py-1 underline underline-offset-4 hover:text-ink">Free tools</Link>
+            <span aria-hidden="true" className="px-2">/</span>
+            <span>Channel prioritization matrix</span>
+          </nav>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+            <div>
+              <h1 className="t-display max-w-[20ch]">Which channels should your brand put money into first?</h1>
+              <p className="t-lede measure mt-5">Answer eight questions about your brand and get the eight main retail and direct-to-consumer channels ranked by fit, so you know which to prioritize now and which to build toward.</p>
             </div>
-            <span className="text-gold-400 text-xs font-semibold tracking-[0.2em] uppercase">Free Assessment Tool</span>
+            <div className="lg:pt-3">
+              <h2 className="t-h4">What you get</h2>
+              <p className="t-meta">For consumer brands. Free, with no sign-up.</p>
+              <ul className="mt-4 space-y-2">
+                {whatYouGet.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.7em] h-[2px] w-3 shrink-0 bg-bronze" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <h1 className="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight mb-5">
-            Channel Prioritization Matrix
-          </h1>
-          <p className="text-white/60 text-lg leading-relaxed max-w-2xl mb-8">
-            Eight questions. Ranked channel map. Know exactly which distribution channels to prioritize — and which to build toward — based on your brand's real-world profile.
-          </p>
-          <div className="grid sm:grid-cols-2 gap-3 max-w-xl">
-            {whatYouGet.map((item, i) => (
-              <div key={i} className="flex items-start gap-2.5">
-                <CheckCircle2 size={15} className="text-gold-400 flex-shrink-0 mt-0.5" />
-                <span className="text-white/60 text-sm">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Tool */}
-      <section className="py-16 bg-cream-50">
-        <div className="max-w-2xl mx-auto px-6 lg:px-8">
-          <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 lg:p-10">
+      <section className="border-t border-rule bg-tint py-10 lg:py-16">
+        <Container>
+          <div className="mx-auto max-w-3xl border border-rule bg-white px-5 py-8 sm:px-10 sm:py-10">
             <ChannelPrioritizationTool />
           </div>
-        </div>
+        </Container>
       </section>
     </>
   );

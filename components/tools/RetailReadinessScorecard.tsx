@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ArrowLeft, CheckCircle2, Copy, Check, Calendar, TrendingUp, DollarSign, Users } from "lucide-react";
+import { CheckCircle2, Copy, Check, Calendar, TrendingUp, DollarSign, Users } from "lucide-react";
 import SliderInput from "./SliderInput";
 
 // ── Constants ──────────────────────────────────────────────────────────────
@@ -16,15 +16,15 @@ const CATEGORIES = [
 
 const STAGES = [
   { id: "pre", label: "Pre-launch" },
-  { id: "early", label: "$0–$2M" },
-  { id: "growth", label: "$2–$10M" },
-  { id: "scale", label: "$10–$30M" },
+  { id: "early", label: "$0 to $2M" },
+  { id: "growth", label: "$2 to $10M" },
+  { id: "scale", label: "$10 to $30M" },
   { id: "established", label: "$30M+" },
 ];
 
 const SALES_OPTIONS = [
   { id: "none",   label: "Founder-led", sub: "No dedicated sales team yet" },
-  { id: "small",  label: "1–2 Reps", sub: "Early internal sales team" },
+  { id: "small",  label: "1 to 2 Reps", sub: "Early internal sales team" },
   { id: "broker", label: "Broker Network", sub: "Regional broker coverage" },
   { id: "hybrid", label: "Brokers + KAMs", sub: "Multi-region with internal oversight" },
   { id: "full",   label: "Full Sales Org", sub: "Regional or national organization" },
@@ -33,7 +33,7 @@ const SALES_SCORES: Record<string, number> = { none: 0, small: 3, broker: 8, hyb
 
 const DIST_OPTIONS = [
   { id: "none",     label: "No Distributor", sub: "Self-distributing or DTC only" },
-  { id: "local",    label: "Local / Regional", sub: "1–2 regional distributors" },
+  { id: "local",    label: "Local / Regional", sub: "1 to 2 regional distributors" },
   { id: "regional", label: "Regional UNFI / KeHE", sub: "Natural or conventional regional" },
   { id: "national", label: "National Coverage", sub: "UNFI and/or KeHE national programs" },
 ];
@@ -51,7 +51,7 @@ function marginScore(v: number)    { return v < 30 ? 0 : v < 40 ? 3 : v < 50 ? 8
 function chanMarginScore(v: number){ return v < 40 ? 0 : v < 50 ? 4 : v < 60 ? 9 : 13; }
 
 function getTier(score: number) {
-  if (score >= 86) return { label: "Category Leader Profile", hex: "#C9A84C", tw: "text-gold-600",   bg: "bg-gold-50",   border: "border-gold-200",   desc: "Your fundamentals are strong across all dimensions. The strategic question is where to allocate your next dollar of growth capital — not whether you're ready." };
+  if (score >= 86) return { label: "Category Leader Profile", hex: "#C9A84C", tw: "text-muted",   bg: "bg-navy-50",   border: "border-gold-200",   desc: "Your fundamentals are strong across all dimensions. The strategic question is where to allocate your next dollar of growth capital, not whether you're ready." };
   if (score >= 71) return { label: "Primed for Growth",       hex: "#3b82f6", tw: "text-blue-600",   bg: "bg-blue-50",   border: "border-blue-200",   desc: "Strong position across most dimensions. You're ready for national retailer conversations with targeted infrastructure investment." };
   if (score >= 56) return { label: "Retail Ready",            hex: "#10b981", tw: "text-emerald-600",bg: "bg-emerald-50",border: "border-emerald-200",desc: "Solid foundation for regional grocery and specialty channel expansion. Close your remaining gaps before pursuing national accounts." };
   if (score >= 36) return { label: "Developing",              hex: "#f59e0b", tw: "text-amber-600",  bg: "bg-amber-50",  border: "border-amber-200",  desc: "You have a foundation, but critical gaps exist that will limit retailer confidence. Address these before aggressive expansion." };
@@ -60,11 +60,11 @@ function getTier(score: number) {
 
 function getRecommendations(velocity: number, repeatRate: number, grossMargin: number, sales: string, dist: string) {
   const recs: string[] = [];
-  if (velocity < 8)    recs.push("Velocity is the #1 credibility signal for retail buyers. Concentrate support — demos, geo-targeted digital, display investment — in your current doors before adding new ones. Aim for 8+ units/week before pitching new accounts.");
+  if (velocity < 8)    recs.push("Velocity is the #1 credibility signal for retail buyers. Concentrate support (demos, geo-targeted digital, display investment) in your current doors before adding new ones. Aim for 8+ units/week before pitching new accounts.");
   if (repeatRate < 25) recs.push("Repeat purchase rate is your product-market fit proof point. Build post-purchase email flows, activate Subscribe & Save on Amazon, and add loyalty incentives. A 30%+ repeat rate is one of the most powerful assets in any buyer pitch.");
-  if (grossMargin < 45) recs.push("Your margin structure may constrain channel optionality. Most conventional grocery accounts require 35–50% retailer margin. Model the fully-loaded cost structure and determine if price increases or input cost reductions are needed before pursuing nationals.");
+  if (grossMargin < 45) recs.push("Your margin structure may constrain channel optionality. Most conventional grocery accounts require 35 to 50% retailer margin. Model the fully-loaded cost structure and determine if price increases or input cost reductions are needed before pursuing nationals.");
   if (SALES_SCORES[sales] < 8)   recs.push("Without broker or internal sales coverage, your retail expansion speed is limited by founder bandwidth. Identify a regional broker partner in your priority market, execute a 30-day activation, and define clear performance expectations before 90 days.");
-  if (DIST_SCORES[dist] < 5)     recs.push("Most national retailer buyers require UNFI or KeHE distribution as a prerequisite for placement. A distributor conversation should be in your next 90 days — not after you've already secured the buyer meeting.");
+  if (DIST_SCORES[dist] < 5)     recs.push("Most national retailer buyers require UNFI or KeHE distribution as a prerequisite for placement. A distributor conversation should be in your next 90 days, not after you've already secured the buyer meeting.");
   if (recs.length === 0)          recs.push("Your fundamentals are strong across all dimensions. Focus shifts from 'are we ready?' to 'where does our next dollar of expansion capital go?' A structured channel prioritization exercise will sharpen that answer.");
   return recs.slice(0, 4);
 }
@@ -73,7 +73,7 @@ function buildMailto(brandName: string, contactName: string, email: string, tota
   const body = [
     `RETAIL READINESS SCORECARD`,
     `Brand: ${brandName}`,
-    `Score: ${total}/100 — ${tier.label}`,
+    `Score: ${total}/100, ${tier.label}`,
     ``,
     `PRIORITY ACTIONS`,
     ...recs.map((r, i) => `${i + 1}. ${r}`),
@@ -81,7 +81,7 @@ function buildMailto(brandName: string, contactName: string, email: string, tota
     `Review your results with Don:`,
     `https://www.cmcgco.com/book-a-call`,
   ].join("\n");
-  return `mailto:${email}?subject=${encodeURIComponent(`Your Retail Readiness Results — Commerce Media Consulting`)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(`Your Retail Readiness Results: Commerce Media Consulting`)}&body=${encodeURIComponent(body)}`;
 }
 
 // ── Step animation ─────────────────────────────────────────────────────────
@@ -138,7 +138,7 @@ export default function RetailReadinessScorecard() {
   };
 
   const handleCopy = () => {
-    const text = [`Retail Readiness: ${scores.total}/100 — ${tier.label}`, ...recs.map((r,i) => `${i+1}. ${r}`)].join("\n");
+    const text = [`Retail Readiness: ${scores.total}/100, ${tier.label}`, ...recs.map((r,i) => `${i+1}. ${r}`)].join("\n");
     navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); });
   };
 
@@ -174,7 +174,7 @@ export default function RetailReadinessScorecard() {
               </div>
             </div>
             <div className="text-center sm:text-left">
-              <div className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-2">Readiness Level</div>
+              <div className="text-white/40 text-sm font-semibold  mb-2">Readiness Level</div>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold mb-3" style={{ color: tier.hex }}>{tier.label}</h2>
               <p className="text-white/60 text-sm leading-relaxed">{tier.desc}</p>
             </div>
@@ -183,7 +183,7 @@ export default function RetailReadinessScorecard() {
 
         {/* Section scores */}
         <div className="mb-6">
-          <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Score by Dimension</div>
+          <div className="text-sm font-semibold text-gray-400  mb-4">Score by Dimension</div>
           {[
             { label: "Market Proof", icon: TrendingUp, score: scores.marketProof, max: 35 },
             { label: "Financial Architecture", icon: DollarSign, score: scores.financial, max: 35 },
@@ -195,7 +195,7 @@ export default function RetailReadinessScorecard() {
               <div key={label} className="mb-4">
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <Icon size={13} className="text-gold-600" />
+                    <Icon size={13} className="text-muted" />
                     <span className="text-sm font-medium text-navy-900">{label}</span>
                   </div>
                   <span className="text-sm font-bold text-navy-900 tabular-nums">{score}<span className="text-gray-300 font-normal">/{max}</span></span>
@@ -210,13 +210,13 @@ export default function RetailReadinessScorecard() {
         </div>
 
         {/* Recommendations */}
-        <div className="bg-cream-50 rounded-2xl border border-cream-200 p-5 sm:p-6 mb-6">
-          <div className="text-xs font-bold text-navy-900 uppercase tracking-widest mb-4">Priority Actions</div>
+        <div className="bg-cream-50 rounded-[4px] border border-cream-200 p-5 sm:p-6 mb-6">
+          <div className="text-sm font-semibold text-navy-900  mb-4">Priority Actions</div>
           <div className="flex flex-col gap-4">
             {recs.map((rec, i) => (
               <motion.div key={i} className="flex gap-3"
                 initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.08 }}>
-                <div className="w-6 h-6 rounded-full bg-gold-500 text-navy-900 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</div>
+                <div className="w-6 h-6 rounded-full bg-ink text-white font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</div>
                 <p className="text-gray-700 text-sm leading-relaxed">{rec}</p>
               </motion.div>
             ))}
@@ -224,22 +224,22 @@ export default function RetailReadinessScorecard() {
         </div>
 
         {/* CTAs */}
-        <div className="bg-navy-900 rounded-2xl p-5 sm:p-6">
+        <div className="bg-navy-900 rounded-[4px] p-5 sm:p-6">
           <p className="font-heading font-semibold text-white text-base mb-1">Turn your scorecard into a 90-day action plan.</p>
           <p className="text-white/40 text-xs mb-5">A strategy session with Don is free, specific, and built around your results.</p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link href="/book-a-call"
-              className="flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold px-5 py-3.5 rounded-xl transition-colors text-sm flex-1 sm:flex-none">
+              className="flex items-center justify-center gap-2 bg-ink hover:bg-navy-700 text-white font-bold px-5 py-3.5 rounded-[4px] transition-colors text-sm flex-1 sm:flex-none">
               <Calendar size={15} /> Schedule with Don
             </Link>
             {email && (
               <a href={buildMailto(brandName, name, email, scores.total, tier, recs)}
-                className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors text-sm">
+                className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3.5 rounded-[4px] transition-colors text-sm">
                 Email My Results
               </a>
             )}
             <button onClick={handleCopy}
-              className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors text-sm">
+              className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3.5 rounded-[4px] transition-colors text-sm">
               {copied ? <><Check size={14} /> Copied</> : <><Copy size={14} /> Copy</>}
             </button>
           </div>
@@ -270,11 +270,11 @@ export default function RetailReadinessScorecard() {
       {/* Progress */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-gold-600 uppercase tracking-widest">Step {step + 1} of {TOTAL + 1}</span>
+          <span className="text-sm font-semibold text-muted ">Step {step + 1} of {TOTAL + 1}</span>
           <span className="text-xs text-gray-400">{Math.round((step / TOTAL) * 100)}% complete</span>
         </div>
         <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden mb-2">
-          <motion.div className="h-full bg-gold-500 rounded-full" animate={{ width: `${(step / TOTAL) * 100}%` }} transition={{ duration: 0.35 }} />
+          <motion.div className="h-full bg-ink rounded-full" animate={{ width: `${(step / TOTAL) * 100}%` }} transition={{ duration: 0.35 }} />
         </div>
         <div className="flex justify-between">
           {stepLabels.map((l, i) => (
@@ -293,14 +293,14 @@ export default function RetailReadinessScorecard() {
               <div>
                 <label className="block text-sm font-semibold text-navy-900 mb-2">Brand name</label>
                 <input type="text" value={brandName} onChange={e => setBrandName(e.target.value)} placeholder="e.g. Sunrise Snacks Co."
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent" />
+                  className="w-full border border-gray-200 rounded-[4px] px-4 py-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent" />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-navy-900 mb-3">Product category</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {CATEGORIES.map(c => (
                     <button key={c} onClick={() => setCategory(c)}
-                      className={`py-3 px-3 rounded-xl border-2 text-sm font-medium transition-all text-left leading-tight ${category === c ? "border-gold-500 bg-gold-50 text-navy-900" : "border-gray-100 hover:border-gold-200 text-gray-600 bg-white"}`}>
+                      className={`py-3 px-3 rounded-[4px] border-2 text-sm font-medium transition-all text-left leading-tight ${category === c ? "border-ink bg-navy-50 text-navy-900" : "border-gray-100 hover:border-gold-200 text-gray-600 bg-white"}`}>
                       {c}
                     </button>
                   ))}
@@ -311,7 +311,7 @@ export default function RetailReadinessScorecard() {
                 <div className="flex flex-wrap gap-2">
                   {STAGES.map(s => (
                     <button key={s.id} onClick={() => setStage(s.id)}
-                      className={`px-4 py-2.5 rounded-xl border-2 text-sm font-semibold transition-all ${stage === s.id ? "border-gold-500 bg-gold-50 text-navy-900" : "border-gray-100 hover:border-gold-200 text-gray-600 bg-white"}`}>
+                      className={`px-4 py-2.5 rounded-[4px] border-2 text-sm font-semibold transition-all ${stage === s.id ? "border-ink bg-navy-50 text-navy-900" : "border-gray-100 hover:border-gold-200 text-gray-600 bg-white"}`}>
                       {s.label}
                     </button>
                   ))}
@@ -327,7 +327,7 @@ export default function RetailReadinessScorecard() {
             <h2 className="font-heading font-bold text-navy-900 text-xl sm:text-2xl mb-1">Market Proof</h2>
             <p className="text-gray-500 text-sm mb-8">How strong is your consumer pull signal? Slide to your current numbers.</p>
             <div className="flex flex-col gap-10">
-              <div className="bg-gray-50 rounded-2xl p-5 sm:p-6">
+              <div className="bg-gray-50 rounded-[4px] p-5 sm:p-6">
                 <SliderInput
                   label="Weekly velocity per store"
                   sublabel="Units sold per week, per store, across your current doors"
@@ -342,7 +342,7 @@ export default function RetailReadinessScorecard() {
                   ]}
                 />
               </div>
-              <div className="bg-gray-50 rounded-2xl p-5 sm:p-6">
+              <div className="bg-gray-50 rounded-[4px] p-5 sm:p-6">
                 <SliderInput
                   label="Consumer repeat purchase rate"
                   sublabel="% of first-time buyers who purchase again within 90 days"
@@ -356,7 +356,7 @@ export default function RetailReadinessScorecard() {
                   ]}
                 />
               </div>
-              <div className="bg-gray-50 rounded-2xl p-5 sm:p-6">
+              <div className="bg-gray-50 rounded-[4px] p-5 sm:p-6">
                 <SliderInput
                   label="Gross margin before trade spend"
                   sublabel="Net revenue minus COGS, as a % of net revenue"
@@ -386,8 +386,8 @@ export default function RetailReadinessScorecard() {
                 <div className="flex flex-col gap-2">
                   {SALES_OPTIONS.map(opt => (
                     <button key={opt.id} onClick={() => setSales(opt.id)}
-                      className={`flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all ${sales === opt.id ? "border-gold-500 bg-gold-50" : "border-gray-100 hover:border-gold-200 bg-white"}`}>
-                      <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${sales === opt.id ? "border-gold-500 bg-gold-500" : "border-gray-300"}`}>
+                      className={`flex items-center gap-4 p-4 rounded-[4px] border-2 text-left transition-all ${sales === opt.id ? "border-ink bg-navy-50" : "border-gray-100 hover:border-gold-200 bg-white"}`}>
+                      <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${sales === opt.id ? "border-ink bg-ink" : "border-gray-300"}`}>
                         {sales === opt.id && <div className="w-2 h-2 rounded-full bg-white" />}
                       </div>
                       <div>
@@ -403,8 +403,8 @@ export default function RetailReadinessScorecard() {
                 <div className="flex flex-col gap-2">
                   {DIST_OPTIONS.map(opt => (
                     <button key={opt.id} onClick={() => setDist(opt.id)}
-                      className={`flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all ${dist === opt.id ? "border-gold-500 bg-gold-50" : "border-gray-100 hover:border-gold-200 bg-white"}`}>
-                      <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${dist === opt.id ? "border-gold-500 bg-gold-500" : "border-gray-300"}`}>
+                      className={`flex items-center gap-4 p-4 rounded-[4px] border-2 text-left transition-all ${dist === opt.id ? "border-ink bg-navy-50" : "border-gray-100 hover:border-gold-200 bg-white"}`}>
+                      <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${dist === opt.id ? "border-ink bg-ink" : "border-gray-300"}`}>
                         {dist === opt.id && <div className="w-2 h-2 rounded-full bg-white" />}
                       </div>
                       <div>
@@ -428,24 +428,24 @@ export default function RetailReadinessScorecard() {
               <div>
                 <label className="block text-sm font-semibold text-navy-900 mb-2">Your name</label>
                 <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Jane Smith"
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+                  className="w-full border border-gray-200 rounded-[4px] px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-navy-900 mb-2">Work email</label>
                 <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="jane@brand.com"
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+                  className="w-full border border-gray-200 rounded-[4px] px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-navy-900 mb-2">Your role <span className="text-gray-300 font-normal">(optional)</span></label>
                 <select value={role} onChange={e => setRole(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 bg-white">
+                  className="w-full border border-gray-200 rounded-[4px] px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 bg-white">
                   <option value="">Select…</option>
                   {["Founder / CEO","CRO","VP Sales","VP Marketing","Head of Retail","General Manager","Investor / Advisor","Other"].map(r => <option key={r}>{r}</option>)}
                 </select>
               </div>
-              <div className="bg-cream-50 rounded-xl p-4 flex items-start gap-3 border border-cream-200">
-                <CheckCircle2 size={15} className="text-gold-600 flex-shrink-0 mt-0.5" />
-                <p className="text-xs text-gray-500 leading-relaxed">Results are instant and private. Email and role let us pre-fill your report — we don't spam, and your data won't be sold.</p>
+              <div className="bg-cream-50 rounded-[4px] p-4 flex items-start gap-3 border border-cream-200">
+                <CheckCircle2 size={15} className="text-muted flex-shrink-0 mt-0.5" />
+                <p className="text-xs text-gray-500 leading-relaxed">Results are instant and stay in your browser. Nothing is sent to us. Your email only addresses a copy of the report to yourself, from your own mail app.</p>
               </div>
             </div>
           </motion.div>
@@ -455,13 +455,11 @@ export default function RetailReadinessScorecard() {
       {/* Navigation buttons */}
       <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
         <button onClick={() => setStep(s => s - 1)} disabled={step === 0}
-          className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-navy-700 disabled:opacity-0 transition-colors py-2 px-1 -ml-1">
-          <ArrowLeft size={15} /> Back
+          className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-navy-700 disabled:opacity-0 transition-colors py-2 px-1 -ml-1"> Back
         </button>
         <button onClick={goNext} disabled={!canProceed(step)}
-          className="flex items-center gap-2 bg-navy-900 hover:bg-navy-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-semibold px-7 py-3.5 rounded-xl transition-all text-sm shadow-sm">
+          className="flex items-center gap-2 bg-navy-900 hover:bg-navy-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-semibold px-7 py-3.5 rounded-[4px] transition-all text-sm">
           {step === TOTAL ? "Get My Score" : "Continue"}
-          <ArrowRight size={15} />
         </button>
       </div>
     </div>

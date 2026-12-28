@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Commerce Media Consulting Group — B2B GTM Advisory";
+export const alt = "Commerce Media Consulting Group: B2B GTM Advisory";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -111,7 +111,7 @@ export default function Image() {
           }}
         >
           B2B go-to-market advisory for CEOs and CROs who need a system their
-          board trusts — built by Don Knapp, 20+ years as VP Sales, CMO, and CRO.
+          board trusts: built by Don Knapp, 20+ years as VP Sales, CMO, and CRO.
         </div>
 
         {/* Stats row */}

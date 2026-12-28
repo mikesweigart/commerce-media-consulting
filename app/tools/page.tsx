@@ -1,251 +1,174 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { MotionDiv } from "@/components/ui/Motion";
-import { ArrowRight, TrendingUp, GitBranch, Search, CheckCircle2, Clock, BarChart2, Target } from "lucide-react";
+import { Container, ButtonLink, Rule } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Free B2B & CPG Strategy Tools | Commerce Media Consulting Group",
-  description: "Free interactive diagnostic tools for B2B and CPG leaders: assess your GTM readiness, prioritize channels, and surface your highest-leverage growth opportunities — with instant results.",
+  title: "Free B2B and CPG Strategy Tools",
+  description:
+    "Free diagnostic tools for B2B and CPG leaders: check your go-to-market readiness, rank your channels and find your highest-leverage growth moves, with results on the spot.",
   alternates: { canonical: "/tools" },
 };
 
-const tools = [
-  {
-    href: "/tools/retail-readiness",
-    icon: TrendingUp,
-    badge: "Retail Strategy",
-    audience: "For CPG Brands",
-    audienceColor: "bg-orange-100 text-orange-700",
-    title: "Retail Readiness Scorecard",
-    description: "Six questions that reveal exactly where your brand stands before your next category review — scored across market proof, financial architecture, and sales infrastructure.",
-    time: "4 minutes",
-    outputs: [
-      "Overall readiness score (0–100) with tier rating",
-      "Dimension-by-dimension breakdown vs. benchmarks",
-      "3–4 personalized priority recommendations",
-      "Emailable or copyable results report",
-    ],
-    cta: "Take the Scorecard",
-    color: "from-blue-500/10 to-blue-600/5",
-    border: "border-blue-200/60",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-700",
-    badgeColor: "bg-blue-100 text-blue-700",
-  },
-  {
-    href: "/tools/channel-prioritization",
-    icon: GitBranch,
-    badge: "Channel Strategy",
-    audience: "For CPG Brands",
-    audienceColor: "bg-orange-100 text-orange-700",
-    title: "Channel Prioritization Matrix",
-    description: "Eight questions that rank all eight major retail and DTC channels by compatibility with your specific brand profile, strategic goals, and operational capacity — so you invest where it counts.",
-    time: "5 minutes",
-    outputs: [
-      "All 8 channels ranked by compatibility score",
-      "Top 3 channels with 90-day action plans",
-      "Investment ranges and traffic-light readiness signals",
-      "Emailable or copyable channel map",
-    ],
-    cta: "Get Your Channel Map",
-    color: "from-gold-500/10 to-gold-600/5",
-    border: "border-gold-200/60",
-    iconBg: "bg-gold-100",
-    iconColor: "text-gold-700",
-    badgeColor: "bg-gold-100 text-gold-700",
-  },
+type Tool = { href: string; title: string; description: string; time: string; outputs: string[]; cta: string };
+
+const b2b: Tool[] = [
   {
     href: "/growth-audit",
-    icon: Search,
-    badge: "GTM Diagnosis",
-    audience: "For B2B Companies",
-    audienceColor: "bg-emerald-100 text-emerald-700",
-    title: "3-Minute Growth Audit",
-    description: "A rapid diagnostic that surfaces exactly where your go-to-market is leaking revenue — across positioning, sales motion, pipeline health, and marketing alignment.",
+    title: "3-minute growth audit",
+    description:
+      "A quick diagnostic that shows where your go-to-market is leaking revenue across positioning, the sales motion, pipeline health and marketing alignment.",
     time: "3 minutes",
     outputs: [
-      "Personalized GTM gap analysis across 5 framework parts",
-      "Ranked list of your highest-leverage fixes",
-      "Clear next step based on your specific situation",
-      "Option to book a free 45-min debrief with Don",
+      "A gap analysis across the five parts of the Revenue Architecture",
+      "Your highest-leverage fixes, ranked",
+      "A clear next step for your situation",
+      "The option to go through it with Don on a free 30-minute call",
     ],
-    cta: "Start the Audit",
-    color: "from-emerald-500/10 to-emerald-600/5",
-    border: "border-emerald-200/60",
-    iconBg: "bg-emerald-100",
-    iconColor: "text-emerald-700",
-    badgeColor: "bg-emerald-100 text-emerald-700",
+    cta: "Start the growth audit",
   },
   {
     href: "/tools/gtm-predictability",
-    icon: BarChart2,
-    badge: "GTM Diagnosis",
-    audience: "For B2B Companies",
-    audienceColor: "bg-emerald-100 text-emerald-700",
-    title: "GTM Predictability Scorecard",
-    description: "Fifteen questions that score how predictable your revenue engine really is — across positioning, ICP, sales playbook, campaigns, and pipeline rhythm.",
+    title: "GTM predictability scorecard",
+    description:
+      "Fifteen questions that score how predictable your revenue engine really is, across positioning, ICP, the sales playbook, campaigns and pipeline rhythm.",
     time: "10 minutes",
     outputs: [
-      "Overall GTM Predictability Score (0–100)",
-      "Sub-scores across all 5 parts of the Revenue Architecture",
-      "Your highest-leverage improvement moves, ranked",
-      "Instant results — no signup, emailed or copied",
+      "An overall predictability score out of 100",
+      "Sub-scores for all five parts of the Revenue Architecture",
+      "Your highest-leverage moves, ranked",
+      "Results on the spot, with no sign-up, to email or copy",
     ],
-    cta: "Take the Scorecard",
-    color: "from-gold-500/10 to-gold-600/5",
-    border: "border-gold-200/60",
-    iconBg: "bg-gold-100",
-    iconColor: "text-gold-700",
-    badgeColor: "bg-gold-100 text-gold-700",
+    cta: "Take the predictability scorecard",
   },
   {
     href: "/tools/icp-fit-analyzer",
-    icon: Target,
-    badge: "ICP Strategy",
-    audience: "For B2B Companies",
-    audienceColor: "bg-emerald-100 text-emerald-700",
-    title: "ICP & Deal Fit Analyzer",
-    description: "Enter your recent won and lost deals and instantly see the win/loss patterns that refine your ICP beyond firmographics — drawn from your own data.",
+    title: "ICP and deal fit analyzer",
+    description:
+      "Enter your recent won and lost deals and see the patterns that sharpen your ICP beyond firmographics, drawn from your own data.",
     time: "5 minutes",
     outputs: [
-      "Win rate by industry, size, champion, and trigger",
-      "The patterns behind your wins — and your leaks",
-      "A data-backed ICP statement from your own deals",
-      "Instant, private results — copy or email in one click",
+      "Win rate by industry, company size, champion and trigger",
+      "The patterns behind your wins and your losses",
+      "An ICP statement built from your own deals",
+      "Private results you can copy or email",
     ],
-    cta: "Analyze Your Deals",
-    color: "from-violet-500/10 to-violet-600/5",
-    border: "border-violet-200/60",
-    iconBg: "bg-violet-100",
-    iconColor: "text-violet-700",
-    badgeColor: "bg-violet-100 text-violet-700",
+    cta: "Analyze your deals",
   },
 ];
 
-const stats = [
-  { value: "4–5 min", label: "Average completion time" },
-  { value: "Instant", label: "Results — no waiting" },
-  { value: "Free", label: "No credit card, no obligation" },
-  { value: "1-click", label: "Email or copy your results" },
+const cpg: Tool[] = [
+  {
+    href: "/tools/retail-readiness",
+    title: "Retail readiness scorecard",
+    description:
+      "Six questions that show where your brand stands before the next category review, scored across market proof, financial structure and sales infrastructure.",
+    time: "4 minutes",
+    outputs: [
+      "A readiness score out of 100 with a tier rating",
+      "A breakdown by dimension against benchmarks",
+      "Three or four priorities for your brand",
+      "A results report you can email or copy",
+    ],
+    cta: "Take the readiness scorecard",
+  },
+  {
+    href: "/tools/channel-prioritization",
+    title: "Channel prioritization matrix",
+    description:
+      "Eight questions that rank the eight main retail and direct-to-consumer channels by how well they fit your brand, your goals and what your team can handle.",
+    time: "5 minutes",
+    outputs: [
+      "All eight channels ranked by fit",
+      "Your top three channels, each with a 90-day plan",
+      "Investment ranges and a readiness signal for each",
+      "A channel map you can email or copy",
+    ],
+    cta: "Get your channel map",
+  },
 ];
 
-export default function ToolsPage() {
+function ToolList({ tools }: { tools: Tool[] }) {
+  return (
+    <div className="divide-y divide-rule border-y border-rule">
+      {tools.map((t) => (
+        <article key={t.href} className="grid gap-6 py-8 md:grid-cols-[1.2fr_1fr] md:gap-12">
+          <div>
+            <h3 className="t-h3">
+              <Link href={t.href} className="inline-block py-0.5 hover:underline hover:decoration-bronze hover:underline-offset-4">
+                {t.title}
+              </Link>
+            </h3>
+            <p className="t-meta mt-1">Takes about {t.time}</p>
+            <p className="mt-3">{t.description}</p>
+            <p className="mt-4">
+              <Link href={t.href} className="text-link">
+                {t.cta}
+              </Link>
+            </p>
+          </div>
+          <div>
+            <h4 className="t-h4 text-[0.9375rem]">What you get</h4>
+            <ul className="mt-2 space-y-1.5 text-[0.9375rem]">
+              {t.outputs.map((o) => (
+                <li key={o} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-[0.7em] h-[2px] w-3 shrink-0 bg-bronze" />
+                  <span>{o}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export default function Tools() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-navy-900 pt-32 pb-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: "radial-gradient(circle, #C9A84C 1px, transparent 1px)", backgroundSize: "40px 40px" }}
-        />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px w-8 bg-gold-500" />
-              <span className="text-gold-400 text-xs font-semibold tracking-[0.2em] uppercase">Free Strategy Tools</span>
-            </div>
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
-              Answers before<br className="hidden lg:block" /> the conversation.
-            </h1>
-            <p className="text-white/80 text-xl leading-relaxed mb-4 max-w-2xl">
-              Five free diagnostic tools for B2B and CPG leaders. Know exactly where you stand, which deals to chase, which channels to prioritize, and what to fix — before your next buyer meeting.
-            </p>
-            <p className="text-white/55 text-sm leading-relaxed mb-10 max-w-2xl">
-              Commerce Media Consulting Group serves B2B companies through our GTM advisory practice and CPG brands through our retail strategy consulting. These tools serve both markets — each labeled so you can go straight to the one that fits.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {stats.map((stat, i) => (
-                <MotionDiv
-                  key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                >
-                  <div className="font-heading font-bold text-gold-400 text-xl mb-1">{stat.value}</div>
-                  <div className="text-white/65 text-xs">{stat.label}</div>
-                </MotionDiv>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tools */}
-      <section className="py-20 bg-cream-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {tools.map((tool, i) => (
-              <MotionDiv
-                key={i}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`bg-gradient-to-br ${tool.color} border ${tool.border} rounded-2xl p-8 lg:p-10 flex flex-col`}
-              >
-                <div className="flex items-start justify-between mb-6">
-                  <div className={`w-12 h-12 rounded-xl ${tool.iconBg} flex items-center justify-center`}>
-                    <tool.icon size={22} className={tool.iconColor} />
-                  </div>
-                  <div className="flex flex-col items-end gap-1.5">
-                    <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${tool.badgeColor}`}>{tool.badge}</span>
-                    <span className={`text-[10px] font-semibold px-2.5 py-1 rounded-full ${tool.audienceColor}`}>{tool.audience}</span>
-                  </div>
-                </div>
-
-                <h2 className="font-heading text-2xl font-bold text-navy-900 mb-3">{tool.title}</h2>
-                <p className="text-gray-600 text-sm leading-relaxed mb-7">{tool.description}</p>
-
-                <div className="mb-7 flex-1">
-                  <div className="text-xs font-bold text-navy-900 uppercase tracking-widest mb-4">What you get</div>
-                  <div className="flex flex-col gap-2.5">
-                    {tool.outputs.map((output, j) => (
-                      <div key={j} className="flex items-start gap-2.5">
-                        <CheckCircle2 size={14} className={tool.iconColor} />
-                        <span className="text-gray-600 text-sm">{output}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-gray-400 text-xs">
-                    <Clock size={13} />
-                    <span>{tool.time}</span>
-                  </div>
-                  <Link
-                    href={tool.href}
-                    className="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3 rounded-xl transition-all text-sm group"
-                  >
-                    {tool.cta}
-                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </MotionDiv>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="font-heading text-3xl font-bold text-navy-900 mb-4">
-            Want someone to interpret your results with you?
-          </h2>
-          <p className="text-gray-500 text-lg mb-8">
-            These tools give you the diagnosis. A strategy session with Don turns the diagnosis into a specific 90-day action plan — tailored to your brand, your channels, and your next growth target.
+      <section className="pb-12 pt-12 sm:pt-16 lg:pt-20">
+        <Container>
+          <h1 className="t-display">Free tools</h1>
+          <Rule className="mt-6" />
+          <p className="t-lede measure mt-6">
+            Five diagnostics for B2B and CPG leaders: where you stand, which deals to chase, which channels to put money into and what to fix
+            first. CMCG advises B2B companies on go-to-market and consumer brands on retail strategy, so the tools are
+            split the same way. Each takes a few minutes, needs no sign-up and shows results right away.
           </p>
-          <Link
-            href="/book-a-call"
-            className="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold px-8 py-4 rounded-xl transition-all shadow-lg shadow-gold-500/20 text-sm"
-          >
-            Book a Free Strategy Session
-            <ArrowRight size={16} />
-          </Link>
-          <p className="text-gray-400 text-xs mt-4">Free · No obligation · Responds within 24 hours</p>
-        </div>
+        </Container>
+      </section>
+
+      <section className="pb-14 lg:pb-20">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[1fr_3fr] lg:gap-16">
+            <h2 className="t-h2">For B2B companies</h2>
+            <ToolList tools={b2b} />
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-tint py-14 lg:py-20">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[1fr_3fr] lg:gap-16">
+            <h2 className="t-h2">For consumer brands selling into retail</h2>
+            <ToolList tools={cpg} />
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-14 lg:py-20">
+        <Container>
+          <div className="max-w-2xl">
+            <h2 className="t-h2">Want help reading your results?</h2>
+            <p className="t-lede mt-4">
+              The tools give you the diagnosis. On a 30-minute call Don turns it into a specific 90-day plan for your
+              company.
+            </p>
+            <div className="mt-8">
+              <ButtonLink href="/book-a-call">Book a 30-minute call</ButtonLink>
+            </div>
+          </div>
+        </Container>
       </section>
     </>
   );

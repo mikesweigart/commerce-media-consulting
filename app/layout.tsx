@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Newsreader, Libre_Franklin } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Headings: Newsreader, a text serif with an optical-size axis, so large headlines stay sharp.
+// Body: Libre Franklin, a Franklin Gothic revival that sits well next to the heavy cmcg logo.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const franklin = Libre_Franklin({
+  variable: "--font-franklin",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Commerce Media Consulting Group",
   },
   description:
-    "Turn go-to-market chaos into predictable growth. Don Knapp helps B2B CEOs and CROs build the Revenue Architecture — a proven GTM system that delivers measurable results in 90 days.",
+    "Don Knapp helps CEOs and CROs at B2B companies between $2M and $40M in revenue fix positioning, pipeline and forecasting with the Revenue Architecture, a five-part go-to-market operating model.",
   keywords: ["B2B consulting", "go-to-market strategy", "GTM consulting", "revenue growth", "sales playbook"],
   authors: [{ name: "Don Knapp" }],
   alternates: { canonical: "/" },
@@ -35,17 +37,17 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Commerce Media Consulting Group",
     title: "Commerce Media Consulting Group | Predictable B2B Growth",
-    description: "Build a GTM system your board trusts. Don Knapp's Revenue Architecture delivers measurable results in 90 days.",
+    description: "Build a go-to-market system your board trusts. Don Knapp works with B2B companies between $2M and $40M in revenue.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Commerce Media Consulting Group | Predictable B2B Growth",
-    description: "Build a GTM system your board trusts. Don Knapp's Revenue Architecture delivers measurable results in 90 days.",
+    description: "Build a go-to-market system your board trusts. Don Knapp works with B2B companies between $2M and $40M in revenue.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A1628",
+  themeColor: "#0D2249",
   colorScheme: "light",
 };
 
@@ -55,11 +57,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${inter.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-white text-navy-900 font-sans antialiased">
+    <html lang="en" className={`${newsreader.variable} ${franklin.variable} h-full`}>
+      <body className="min-h-full flex flex-col bg-white text-ink font-sans antialiased">
         <MotionProvider>
+          <a href="#main" className="skip-link">Skip to the main content</a>
           <Navigation />
-          <main className="flex-1 pb-24 lg:pb-0">{children}</main>
+          <main id="main" className="flex-1">{children}</main>
           <Footer />
         </MotionProvider>
         <Analytics />

@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle2, AlertCircle, Circle, Calendar } from "lucide-react";
+import { CheckCircle2, AlertCircle, Circle, Calendar } from "lucide-react";
 import Link from "next/link";
 
-const STEPS = ["Company", "GTM State", "Challenges", "Contact"];
+const STEPS = ["Company", "GTM State", "Challenges", "Finish"];
 
 const revenueBands = [
   "Under $1M",
-  "$1M – $5M",
-  "$5M – $20M",
-  "$20M – $50M",
-  "$50M – $100M",
+  "$1M to $5M",
+  "$5M to $20M",
+  "$20M to $50M",
+  "$50M to $100M",
   "Over $100M",
 ];
 
@@ -51,8 +51,8 @@ const painPoints = [
 
 const growthTargets = [
   "Maintain and protect current revenue",
-  "Grow 20–30% over 2 years",
-  "Grow 30–50% over 2 years",
+  "Grow 20 to 30% over 2 years",
+  "Grow 30 to 50% over 2 years",
   "Double (2x) revenue in 2 years",
   "More than double (2x+) in 2 years",
 ];
@@ -108,7 +108,7 @@ function generateResults(data: SurveyData): FrameworkStatus[] {
         getStatus(positioningPains) === "needs-attention"
           ? "Your positioning likely needs significant sharpening. Buyers can't clearly differentiate you from alternatives, which drives price-based competition and low win rates."
           : getStatus(positioningPains) === "opportunity"
-          ? "There are positioning gaps worth addressing. Sharpening your right-to-win narrative in your top 2–3 segments could meaningfully improve win rates."
+          ? "There are positioning gaps worth addressing. Sharpening your right-to-win narrative in your top 2 to 3 segments could meaningfully improve win rates."
           : "Your positioning appears solid. The opportunity is to build on it with more specific competitive differentiation and proof points.",
       recommendation:
         "Run a positioning sprint: win/loss interviews, segment prioritization, and competitive mapping to build a narrative your entire team can execute.",
@@ -134,10 +134,10 @@ function generateResults(data: SurveyData): FrameworkStatus[] {
       status: getStatus(commercialPains),
       insight:
         getStatus(commercialPains) === "needs-attention"
-          ? "Your sales process likely varies significantly by rep, with your top performers running a different motion than everyone else — slowing ramp time and suppressing team-wide win rates."
+          ? "Your sales process likely varies significantly by rep, with your top performers running a different motion than everyone else: slowing ramp time and suppressing team-wide win rates."
           : getStatus(commercialPains) === "opportunity"
           ? "There's inconsistency in how your commercial team operates. Codifying best practices from your top performers would improve consistency and accelerate new rep ramp."
-          : "Your commercial system appears reasonably consistent. The opportunity is to codify late-stage skills — multi-threading, negotiation, executive engagement — that separate good reps from great ones.",
+          : "Your commercial system appears reasonably consistent. The opportunity is to codify late-stage skills (multi-threading, negotiation, executive engagement) that separate good reps from great ones.",
       recommendation:
         "Run win/loss interviews with your top 3 reps and 10 recent customers. Build a commercial playbook covering discovery, demo, objection handling, and negotiation.",
     },
@@ -149,10 +149,10 @@ function generateResults(data: SurveyData): FrameworkStatus[] {
         getStatus(contentPains) === "needs-attention"
           ? "Your content and marketing activities are likely disconnected from the actual buyer journey, producing activity (traffic, leads) without a clear path to pipeline and revenue."
           : getStatus(contentPains) === "opportunity"
-          ? "Your content strategy has gaps — likely concentrated at the top and bottom of the funnel, with the middle stages (evaluation, consensus building) underserved."
-          : "Your content appears reasonably mapped to the buyer journey. The opportunity is building structured 4–6 week campaign programs that drive specific pipeline outcomes.",
+          ? "Your content strategy has gaps: likely concentrated at the top and bottom of the funnel, with the middle stages (evaluation, consensus building) underserved."
+          : "Your content appears reasonably mapped to the buyer journey. The opportunity is building structured 4 to 6 week campaign programs that drive specific pipeline outcomes.",
       recommendation:
-        "Conduct a content audit against the 5-stage buyer's journey. Identify the middle-funnel gaps and build 2–3 targeted campaign blueprints for your top ICP segments.",
+        "Conduct a content audit against the 5-stage buyer's journey. Identify the middle-funnel gaps and build 2 to 3 targeted campaign blueprints for your top ICP segments.",
     },
     {
       part: "05",
@@ -160,10 +160,10 @@ function generateResults(data: SurveyData): FrameworkStatus[] {
       status: getStatus(pipelinePains),
       insight:
         getStatus(pipelinePains) === "needs-attention"
-          ? "Your pipeline management and forecasting process likely lacks the data infrastructure and operating discipline to produce reliable, board-ready forecasts — creating organizational uncertainty and missed quarters."
+          ? "Your pipeline management and forecasting process likely lacks the data infrastructure and operating discipline to produce reliable, board-ready forecasts: creating organizational uncertainty and missed quarters."
           : getStatus(pipelinePains) === "opportunity"
           ? "Your pipeline process has room for improvement in measurement rigor. More consistent stage exit criteria and coverage tracking would meaningfully improve forecast accuracy."
-          : "Your pipeline management appears functional. The opportunity is adding an experimentation operating rhythm — systematic commercial testing — that compounds results quarter over quarter.",
+          : "Your pipeline management appears functional. The opportunity is adding an experimentation operating rhythm, systematic commercial testing, that compounds results quarter over quarter.",
       recommendation:
         "Implement stage exit criteria, a coverage model, and a weekly pipeline review rhythm. Add an experiment backlog and bi-weekly experiment review to your operating cadence.",
     },
@@ -254,7 +254,7 @@ export default function GrowthAudit() {
     if (step === 0) return data.companyName.trim() !== "" && data.revenueBand !== "" && data.industry !== "";
     if (step === 1) return data.selectedChannels.length > 0;
     if (step === 2) return data.selectedPains.length > 0 && data.growthTarget !== "";
-    if (step === 3) return data.email.includes("@") && data.email.includes(".");
+    if (step === 3) return true;
     return true;
   }
 
@@ -272,7 +272,7 @@ export default function GrowthAudit() {
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           {/* Results header */}
-          <div className="bg-navy-900 rounded-2xl p-8 mb-8 text-center">
+          <div className="bg-navy-900 rounded-[4px] p-8 mb-8 text-center">
             <div className="text-gold-400 text-xs font-semibold tracking-widest uppercase mb-3">Your Growth Snapshot</div>
             <h2 className="font-heading text-3xl font-bold text-white mb-2">
               {data.companyName ? data.companyName + "'s" : "Your"} GTM Assessment
@@ -306,7 +306,7 @@ export default function GrowthAudit() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm"
+                className="bg-white rounded-[4px] border border-gray-100 p-6"
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
@@ -316,7 +316,7 @@ export default function GrowthAudit() {
                   <StatusBadge status={r.status} />
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed mb-4">{r.insight}</p>
-                <div className="bg-cream-50 rounded-xl p-4 border border-cream-200">
+                <div className="bg-cream-50 rounded-[4px] p-4 border border-cream-200">
                   <span className="text-xs font-semibold text-navy-700 block mb-1">Recommended Action:</span>
                   <p className="text-sm text-gray-600 leading-relaxed">{r.recommendation}</p>
                 </div>
@@ -325,7 +325,7 @@ export default function GrowthAudit() {
           </div>
 
           {/* CTA */}
-          <div className="bg-gold-50 border border-gold-200 rounded-2xl p-8 text-center">
+          <div className="bg-navy-50 border border-gold-200 rounded-[4px] p-8 text-center">
             <h3 className="font-heading font-bold text-navy-900 text-2xl mb-3">
               Walk Through This Plan with Don
             </h3>
@@ -335,15 +335,14 @@ export default function GrowthAudit() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/book-a-call"
-                className="group flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold px-8 py-4 rounded-xl transition-all duration-200 text-[15px]"
+                className="group flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold px-8 py-4 rounded-[4px] transition-all duration-200 text-[15px]"
               >
                 <Calendar size={18} />
                 Book a 30-Minute Session
-                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <button
                 onClick={back}
-                className="flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-300 text-gray-600 font-medium px-8 py-4 rounded-xl transition-all duration-200 text-sm"
+                className="flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-300 text-gray-600 font-medium px-8 py-4 rounded-[4px] transition-all duration-200 text-sm"
               >
                 Review My Answers
               </button>
@@ -364,7 +363,7 @@ export default function GrowthAudit() {
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                   i < step
-                    ? "bg-gold-500 text-navy-900"
+                    ? "bg-ink text-white"
                     : i === step
                     ? "bg-navy-900 text-white"
                     : "bg-gray-100 text-gray-400"
@@ -380,14 +379,14 @@ export default function GrowthAudit() {
                 {s}
               </span>
               {i < STEPS.length - 1 && (
-                <div className={`flex-1 h-px mx-2 ${i < step ? "bg-gold-400" : "bg-gray-200"}`} style={{ width: 32 }} />
+                <div className={`flex-1 h-px mx-2 ${i < step ? "bg-navy-700" : "bg-gray-200"}`} style={{ width: 32 }} />
               )}
             </div>
           ))}
         </div>
         <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-gold-500 rounded-full"
+            className="h-full bg-ink rounded-full"
             animate={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
             transition={{ duration: 0.4 }}
           />
@@ -423,7 +422,7 @@ export default function GrowthAudit() {
                     placeholder="Acme Corp"
                     value={data.companyName}
                     onChange={(e) => setData({ ...data, companyName: e.target.value })}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all"
+                    className="w-full border border-gray-200 rounded-[4px] px-4 py-3 text-sm focus:border-ink focus:ring-2 focus:ring-gold-500/20 outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -433,7 +432,7 @@ export default function GrowthAudit() {
                       <button
                         key={rb}
                         onClick={() => setData({ ...data, revenueBand: rb })}
-                        className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                        className={`py-2.5 px-3 rounded-[4px] text-xs font-semibold border transition-all ${
                           data.revenueBand === rb
                             ? "bg-navy-900 text-white border-navy-900"
                             : "bg-white text-gray-600 border-gray-200 hover:border-navy-300"
@@ -449,7 +448,7 @@ export default function GrowthAudit() {
                   <select
                     value={data.industry}
                     onChange={(e) => setData({ ...data, industry: e.target.value })}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all bg-white"
+                    className="w-full border border-gray-200 rounded-[4px] px-4 py-3 text-sm focus:border-ink focus:ring-2 focus:ring-gold-500/20 outline-none transition-all bg-white"
                   >
                     <option value="">Select your industry</option>
                     {industries.map((ind) => (
@@ -472,15 +471,15 @@ export default function GrowthAudit() {
                     <button
                       key={ch}
                       onClick={() => toggleChannel(ch)}
-                      className={`flex items-center gap-3 py-3 px-4 rounded-xl border text-sm font-medium transition-all text-left ${
+                      className={`flex items-center gap-3 py-3 px-4 rounded-[4px] border text-sm font-medium transition-all text-left ${
                         data.selectedChannels.includes(ch)
                           ? "bg-navy-900 text-white border-navy-900"
                           : "bg-white text-gray-700 border-gray-200 hover:border-navy-300"
                       }`}
                     >
-                      <div className={`w-4 h-4 rounded-md border-2 flex items-center justify-center flex-shrink-0 ${
+                      <div className={`w-4 h-4 rounded-[3px] border-2 flex items-center justify-center flex-shrink-0 ${
                         data.selectedChannels.includes(ch)
-                          ? "bg-gold-500 border-gold-500"
+                          ? "bg-ink border-ink"
                           : "border-gray-300"
                       }`}>
                         {data.selectedChannels.includes(ch) && (
@@ -504,7 +503,7 @@ export default function GrowthAudit() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-semibold text-navy-800">Current Pain Points</span>
-                    <span className={`text-xs font-medium ${data.selectedPains.length === 3 ? "text-gold-600" : "text-gray-400"}`}>
+                    <span className={`text-xs font-medium ${data.selectedPains.length === 3 ? "text-muted" : "text-gray-400"}`}>
                       {data.selectedPains.length}/3 selected
                     </span>
                   </div>
@@ -517,7 +516,7 @@ export default function GrowthAudit() {
                           key={p}
                           onClick={() => !maxed && togglePain(p)}
                           disabled={maxed}
-                          className={`flex items-center gap-3 py-3 px-4 rounded-xl border text-sm font-medium transition-all text-left ${
+                          className={`flex items-center gap-3 py-3 px-4 rounded-[4px] border text-sm font-medium transition-all text-left ${
                             selected
                               ? "bg-navy-900 text-white border-navy-900"
                               : maxed
@@ -525,8 +524,8 @@ export default function GrowthAudit() {
                               : "bg-white text-gray-700 border-gray-200 hover:border-navy-300"
                           }`}
                         >
-                          <div className={`w-4 h-4 rounded-md border-2 flex items-center justify-center flex-shrink-0 ${
-                            selected ? "bg-gold-500 border-gold-500" : "border-gray-300"
+                          <div className={`w-4 h-4 rounded-[3px] border-2 flex items-center justify-center flex-shrink-0 ${
+                            selected ? "bg-ink border-ink" : "border-gray-300"
                           }`}>
                             {selected && <CheckCircle2 size={10} className="text-navy-900" />}
                           </div>
@@ -543,7 +542,7 @@ export default function GrowthAudit() {
                       <button
                         key={gt}
                         onClick={() => setData({ ...data, growthTarget: gt })}
-                        className={`py-3 px-4 rounded-xl border text-sm font-medium text-left transition-all ${
+                        className={`py-3 px-4 rounded-[4px] border text-sm font-medium text-left transition-all ${
                           data.growthTarget === gt
                             ? "bg-navy-900 text-white border-navy-900"
                             : "bg-white text-gray-700 border-gray-200 hover:border-navy-300"
@@ -557,37 +556,17 @@ export default function GrowthAudit() {
               </div>
             )}
 
-            {/* Step 4: Contact */}
+            {/* Step 4: Finish. Nothing is collected or sent here: the snapshot is built in the browser
+                and shown on the next screen. (This step used to require an email and say "we'll send your
+                snapshot", but nothing was ever sent.) */}
             {step === 3 && (
-              <div className="space-y-6">
-                <div>
-                  <h2 className="font-heading text-2xl font-bold text-navy-900 mb-1">Where should we send your snapshot?</h2>
-                  <p className="text-gray-500 text-sm">Enter your email and we&apos;ll generate your personalized GTM report.</p>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-navy-800 mb-2">
-                    Work Email <span className="text-gold-600">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="jane@company.com"
-                    value={data.email}
-                    onChange={(e) => setData({ ...data, email: e.target.value })}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-navy-800 mb-2">
-                    Your Name <span className="text-gray-400 font-normal text-xs">(optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Jane Smith"
-                    value={data.name}
-                    onChange={(e) => setData({ ...data, name: e.target.value })}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all"
-                  />
-                </div>
+              <div className="space-y-4">
+                <h2 className="font-heading text-2xl font-bold text-navy-900">Your snapshot is ready</h2>
+                <p className="text-body">
+                  It appears on the next screen as soon as you continue. Nothing is emailed and nothing you entered
+                  leaves your browser. If you want Don to go through it with you, you can book a 30-minute call from
+                  the results.
+                </p>
               </div>
             )}
           </motion.div>
@@ -598,24 +577,22 @@ export default function GrowthAudit() {
       <div className="flex items-center justify-between mt-10 pt-8 border-t border-gray-100">
         <button
           onClick={back}
-          className={`flex items-center gap-2 text-sm font-medium transition-colors ${
+          className={`flex min-h-11 items-center gap-2 px-1 text-sm font-medium transition-colors ${
             step === 0 ? "opacity-0 pointer-events-none" : "text-gray-500 hover:text-navy-900"
           }`}
         >
-          <ArrowLeft size={16} />
           Back
         </button>
         <button
           onClick={next}
           disabled={!isStepValid()}
-          className={`group flex items-center gap-2 font-bold px-8 py-3.5 rounded-xl transition-all duration-200 text-[15px] ${
+          className={`group flex items-center gap-2 font-bold px-8 py-3.5 rounded-[4px] transition-all duration-200 text-[15px] ${
             isStepValid()
-              ? "bg-gold-500 hover:bg-gold-400 text-navy-900 shadow-md shadow-gold-500/20"
+              ? "bg-ink hover:bg-navy-700 text-white"
               : "bg-gray-100 text-gray-400 cursor-not-allowed"
           }`}
         >
-          {step === STEPS.length - 1 ? "Get My Report" : "Continue"}
-          <ArrowRight size={17} className={isStepValid() ? "transition-transform group-hover:translate-x-1" : ""} />
+          {step === STEPS.length - 1 ? "Show my snapshot" : "Continue"}
         </button>
       </div>
     </div>

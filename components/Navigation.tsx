@@ -1,177 +1,127 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight } from "lucide-react";
 
 const navLinks = [
-  { href: "/how-we-work", label: "How We Work" },
+  { href: "/how-we-work", label: "How we work" },
   { href: "/results", label: "Results" },
   { href: "/about", label: "About Don" },
   { href: "/insights", label: "Insights" },
-  { href: "/tools", label: "Free Tools" },
+  { href: "/tools", label: "Free tools" },
 ];
 
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
 export default function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
+  // Close the menu when the page changes.
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setMenuOpen(false);
+    setOpen(false);
   }, [pathname]);
 
-  const lightNav = isHome && !scrolled;
+  // Escape closes the menu and puts focus back on the button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    // A tap or click anywhere outside the header closes the menu.
+    const onPointer = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100"
-            : isHome
-            ? "bg-transparent"
-            : "bg-white border-b border-gray-100"
-        }`}
-      >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
-          {/* Logo — text mark, crisp at any size */}
-          <Link href="/" className="flex items-center group gap-0 leading-none">
-            <div className="flex flex-col leading-none">
-              <span
-                className={`font-heading font-black text-[28px] tracking-[-0.03em] leading-none transition-colors ${
-                  lightNav ? "text-white" : "text-navy-900"
-                } group-hover:opacity-80`}
-              >
-                cmcg
-              </span>
-              <span
-                className={`text-[8.5px] font-bold tracking-[0.18em] uppercase leading-none mt-[3px] transition-colors ${
-                  lightNav ? "text-gold-400" : "text-gold-600"
-                } group-hover:opacity-80`}
-              >
-                Commerce Media Consulting
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors relative group ${
-                  lightNav
-                    ? "text-white/80 hover:text-white"
-                    : "text-navy-600 hover:text-navy-900"
-                } ${pathname === link.href ? (lightNav ? "text-white" : "text-navy-900") : ""}`}
-              >
-                {link.label}
-                <span
-                  className={`absolute -bottom-0.5 left-0 h-px bg-gold-500 transition-all duration-200 ${
-                    pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
-              </Link>
-            ))}
-            <Link
-              href="/book-a-call"
-              className="bg-gold-500 hover:bg-gold-400 text-navy-900 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
-            >
-              Book a Call
-            </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              lightNav ? "text-white hover:bg-white/10" : "text-navy-700 hover:bg-gray-100"
-            }`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </nav>
-      </header>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-navy-900/60 backdrop-blur-sm"
-              onClick={() => setMenuOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-80 bg-white shadow-2xl"
-            >
-              <div className="flex items-center justify-between p-6 border-b border-gray-100">
-                <span className="font-heading font-bold text-navy-900 text-sm">Menu</span>
-                <button
-                  onClick={() => setMenuOpen(false)}
-                  className="p-2 rounded-lg hover:bg-gray-100 text-navy-700"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-              <nav className="p-6 flex flex-col gap-1">
-                {navLinks.map((link, i) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                  >
-                    <Link
-                      href={link.href}
-                      className="flex items-center justify-between py-3 px-4 rounded-xl text-navy-700 font-medium hover:bg-cream-100 hover:text-navy-900 transition-colors"
-                    >
-                      {link.label}
-                      <ChevronRight size={16} className="text-gold-500" />
-                    </Link>
-                  </motion.div>
-                ))}
-                <div className="mt-4 pt-4 border-t border-gray-100">
-                  <Link
-                    href="/book-a-call"
-                    className="flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold px-5 py-3.5 rounded-xl transition-colors text-sm"
-                  >
-                    Book a Strategy Session
-                  </Link>
-                </div>
-              </nav>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile sticky CTA */}
-      <div className="fixed bottom-4 left-4 right-4 z-40 lg:hidden">
-        <Link
-          href="/book-a-call"
-          className="flex items-center justify-center gap-2 bg-navy-900 text-white font-semibold px-6 py-4 rounded-2xl shadow-2xl shadow-navy-900/30 text-sm"
-        >
-          Book a Growth Strategy Session →
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-rule bg-white">
+      <nav aria-label="Main" className="mx-auto flex h-[72px] w-full max-w-[75rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        <Link href="/" className="flex items-center gap-3" aria-label="Commerce Media Consulting Group, home">
+          <Image src="/brand/cmcg-mark-navy.png" alt="" width={86} height={26} priority className="h-[26px] w-auto" />
+          <span className="hidden border-l border-rule pl-3 text-[0.8125rem] font-medium leading-tight text-ink sm:block">
+            Commerce Media
+            <br />
+            Consulting Group
+          </span>
         </Link>
-      </div>
-    </>
+
+        <div className="hidden items-center gap-8 lg:flex">
+          <ul className="flex items-center gap-7">
+            {navLinks.map((link) => {
+              const active = isActive(pathname, link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`text-[0.9375rem] font-medium underline-offset-[6px] transition-colors hover:text-ink hover:underline ${
+                      active ? "text-ink underline decoration-bronze decoration-2" : "text-body"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/book-a-call" className="btn btn-small">
+            Book a call
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link href="/book-a-call" className="btn btn-small min-h-11 px-3.5">
+            Book a call
+          </Link>
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="flex h-11 min-w-[4.5rem] items-center justify-center rounded-[3px] border border-rule px-3 text-[0.9375rem] font-medium text-ink"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="border-t border-rule bg-white lg:hidden">
+          <ul className="mx-auto w-full max-w-[75rem] px-5 py-2 sm:px-8">
+            {navLinks.map((link) => {
+              const active = isActive(pathname, link.href);
+              return (
+                <li key={link.href} className="border-b border-rule last:border-b-0">
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`block py-4 text-lg ${active ? "font-semibold text-ink" : "text-body"}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }
